@@ -13,7 +13,7 @@ export const environment = {
     useCdn: true,
     token: undefined
   },
-  contactEndpoint: 'https://nomacoda.com/.netlify/functions/contact',
-  reviewsEndpoint: 'https://nomacoda.com/.netlify/functions/reviews',
-  usefulEndpoint: 'https://nomacoda.com/.netlify/functions/useful'
+  contactEndpoint: '/.netlify/functions/contact',
+  reviewsEndpoint: '/.netlify/functions/reviews',
+  usefulEndpoint: '/.netlify/functions/useful'
 };
