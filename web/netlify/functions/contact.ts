@@ -7,6 +7,7 @@ const handler: Handler = async (event, context): Promise<HandlerResponse> => {
     'http://localhost:4201',
     'http://localhost:4202',
     'http://localhost:8888',
+    'https://nomacodaportfoliov2.netlify.app',
   ];
 
   const origin = event.headers.origin;
