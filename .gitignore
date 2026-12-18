@@ -1,0 +1,20 @@
+# Dependencias y builds
+node_modules/
+dist/
+.angular/
+.sanity/
+coverage/
+
+# Variables de entorno y secretos
+.env
+.env.local
+.env*.local
+.env.production
+.env.development
+
+# Netlify local
+.netlify/
+
+# Sistema
+.DS_Store
+Thumbs.db

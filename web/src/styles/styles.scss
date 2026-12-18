@@ -1,0 +1,667 @@
+/**
+ * styles.scss — hoja global del app. Índice de partials:
+ * - _palette.scss            → tokens de color (palette.$token)
+ * - _fonts.scss              → tipografía + @font-face (fonts.$body/$heading/$mono)
+ * - _glass.scss              → mixins de superficies cristal + hairline (glass.*)
+ * - _shadows.scss            → escala de sombras (shadows.*)
+ * - _focus.scss              → anillos de foco (focus.*)
+ * - _forms.scss              → recetas de formularios (forms.*)
+ * - _elements.scss           → eyebrow, píldoras y botones (elements.*)
+ * - _animations.scss         → keyframes compartidos (SOLO lo incluye aquí)
+ * - _view-transitions.scss   → reglas ::view-transition (SOLO lo incluye aquí)
+ */
+@use "_palette" as palette;
+@use "_fonts" as fonts;
+@use "sass:color" as color;
+@use "_focus" as focus;
+@use "_animations" as animations;
+@use "_view-transitions" as vt;
+
+// #region Self-hosted fonts (latin subset, previamente inlineadas por Angular desde Google Fonts)
+@include fonts.font-faces;
+// #endregion
+
+// #region Accessibility & Focus
+:root {
+  --font-headings: #{fonts.$heading};
+  --font-body: #{fonts.$body};
+  --focus-color: #{palette.$focus-blue};
+  --focus-bg: rgba(palette.$focus-blue, 0.1);
+
+  /* Accessible color system */
+  --color-success: #{palette.$accent-green};
+  --color-warning: #{palette.$accent-yellow};
+  --color-error: #{palette.$text-red};
+  --color-info: #{palette.$accent-blue};
+
+  /* High contrast alternatives */
+  --color-success-high: #{palette.$accent-green-high};
+  --color-warning-high: #{palette.$accent-yellow-high};
+  --color-error-high: #{palette.$text-red-high};
+  --color-info-high: #{palette.$accent-blue-high};
+
+  /* Pattern backgrounds for colorblind users */
+  --pattern-success: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNCIgaGVpZ2h0PSI0IiB2aWV3Qm94PSIwIDAgNCA0IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIwLjUiIGZpbGw9IiMyZWNjNzEiIG9wYWNpdHk9IjAuNCIvPjwvc3ZnPg==");
+  --pattern-error: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOCIgaGVpZ2h0PSI4IiB2aWV3Qm94PSIwIDAgOCA4IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Im0wIDhsOC04bS0yIDhsOC04IiBzdHJva2U9IiNkOTUzNGYiIHN0cm9rZS13aWR0aD0iMC41IiBvcGFjaXR5PSIwLjMiLz48L3N2Zz4=");
+}
+
+/* Skip navigation link for keyboard users — WCAG 2.4.1 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  padding: 0.7rem 2rem;
+  background: linear-gradient(135deg,
+      palette.$accent-yellow 0%,
+      palette.$accent-blue 100%);
+  color: palette.$background-gradient-start;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 0 0 1.5rem 1.5rem;
+  text-decoration: none;
+  box-shadow:
+    0 8px 32px rgba(palette.$accent-blue, 0.35),
+    0 2px 8px rgba(palette.$accent-yellow, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: top 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+
+  &:focus {
+    top: 0;
+    outline: none;
+    box-shadow:
+      0 8px 32px rgba(palette.$accent-blue, 0.5),
+      0 2px 8px rgba(palette.$accent-yellow, 0.4),
+      0 0 0 3px rgba(255, 255, 255, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* Remove focus ring for mouse users (only show for keyboard) */
+*:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex="0"]:focus-visible,
+[role="button"]:focus-visible,
+[role="option"]:focus-visible {
+  outline: none;
+  @include focus.focus-ring(palette.$accent-blue);
+  position: relative;
+  z-index: 1;
+}
+
+/* Skip non-interactive elements from tab order */
+img,
+svg,
+[aria-hidden="true"] {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+/* Reset styles for native buttons used as decorative/wrapped controls */
+.btn-reset {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Ensure decorative images aren't focusable */
+img[alt=""],
+img:not([alt]) {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+/* Accessibility utilities for colorblind users */
+.accessible-success {
+  color: var(--color-success);
+
+  &::before {
+    content: "✓ ";
+    font-weight: bold;
+  }
+
+  &.with-pattern {
+    background-image: var(--pattern-success);
+  }
+}
+
+.accessible-error {
+  color: var(--color-error);
+
+  &::before {
+    content: "✗ ";
+    font-weight: bold;
+  }
+
+  &.with-pattern {
+    background-image: var(--pattern-error);
+  }
+}
+
+.accessible-warning {
+  color: var(--color-warning);
+
+  &::before {
+    content: "⚠ ";
+    font-weight: bold;
+  }
+}
+
+.accessible-info {
+  color: var(--color-info);
+
+  &::before {
+    content: "ℹ ";
+    font-weight: bold;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-success: var(--color-success-high);
+    --color-warning: var(--color-warning-high);
+    --color-error: var(--color-error-high);
+    --color-info: var(--color-info-high);
+    --focus-color: #000000;
+  }
+
+  * {
+    border-color: currentColor !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// #endregion
+
+// #region Text
+
+body,
+p,
+li,
+a,
+button {
+  font-family: var(--font-body);
+  color: palette.$text-primary;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-headings);
+  font-weight: 700;
+}
+
+.color-text-error {
+  color: palette.$text-red;
+}
+
+.color-surface-sidebar {
+  fill: palette.$surface-sidebar;
+}
+
+// #endregion
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--page-bg-end, #{palette.$background-gradient-end});
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  // Gradiente de página variable por tema de servicio (petición explícita
+  // del usuario 2026-11-21 para /tutoring, regla AGENTS 2026-11-17: el fondo
+  // solo cambia donde el usuario lo pide). Los defaults son los de la app.
+  background: linear-gradient(90deg,
+      var(--page-bg-start, #{palette.$background-gradient-start}) 0%,
+      var(--page-bg-end, #{palette.$background-gradient-end}) 100%);
+}
+
+section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow-x: hidden;
+
+  padding-top: 5.5rem;
+  padding-left: 5.5rem;
+
+  .section-header {
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    width: 100%;
+    height: 10vh;
+    padding: 20vh 0 20vh 0;
+
+    text-align: center;
+
+    will-change: transform, opacity;
+    transition:
+      transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.visible {
+      opacity: 1;
+    }
+
+    &.hidden {
+      opacity: 0;
+    }
+  }
+}
+
+h1 {
+  margin-top: 1rem;
+  font-size: 4rem;
+}
+
+//#region Bounce animation
+.animated {
+  -webkit-animation-duration: 1s;
+  animation-duration: 1s;
+  -webkit-animation-fill-mode: both;
+  animation-fill-mode: both;
+}
+
+@-webkit-keyframes rubberBand {
+  0% {
+    -webkit-transform: scale3d(1, 1, 1);
+    transform: scale3d(1, 1, 1);
+  }
+
+  30% {
+    -webkit-transform: scale3d(1.25, 0.75, 1);
+    transform: scale3d(1.25, 0.75, 1);
+  }
+
+  40% {
+    -webkit-transform: scale3d(0.75, 1.25, 1);
+    transform: scale3d(0.75, 1.25, 1);
+  }
+
+  50% {
+    -webkit-transform: scale3d(1.15, 0.85, 1);
+    transform: scale3d(1.15, 0.85, 1);
+  }
+
+  65% {
+    -webkit-transform: scale3d(0.95, 1.05, 1);
+    transform: scale3d(0.95, 1.05, 1);
+  }
+
+  75% {
+    -webkit-transform: scale3d(1.05, 0.95, 1);
+    transform: scale3d(1.05, 0.95, 1);
+  }
+
+  100% {
+    -webkit-transform: scale3d(1, 1, 1);
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes rubberBand {
+  0% {
+    -webkit-transform: scale3d(1, 1, 1);
+    -ms-transform: scale3d(1, 1, 1);
+    transform: scale3d(1, 1, 1);
+  }
+
+  30% {
+    -webkit-transform: scale3d(1.25, 0.75, 1);
+    -ms-transform: scale3d(1.25, 0.75, 1);
+    transform: scale3d(1.25, 0.75, 1);
+  }
+
+  40% {
+    -webkit-transform: scale3d(0.75, 1.25, 1);
+    -ms-transform: scale3d(0.75, 1.25, 1);
+    transform: scale3d(0.75, 1.25, 1);
+  }
+
+  50% {
+    -webkit-transform: scale3d(1.15, 0.85, 1);
+    -ms-transform: scale3d(1.15, 0.85, 1);
+    transform: scale3d(1.15, 0.85, 1);
+  }
+
+  65% {
+    -webkit-transform: scale3d(0.95, 1.05, 1);
+    -ms-transform: scale3d(0.95, 1.05, 1);
+    transform: scale3d(0.95, 1.05, 1);
+  }
+
+  75% {
+    -webkit-transform: scale3d(1.05, 0.95, 1);
+    -ms-transform: scale3d(1.05, 0.95, 1);
+    transform: scale3d(1.05, 0.95, 1);
+  }
+
+  100% {
+    -webkit-transform: scale3d(1, 1, 1);
+    -ms-transform: scale3d(1, 1, 1);
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.rubberBand {
+  -webkit-animation-name: rubberBand;
+  animation-name: rubberBand;
+}
+
+h1 .blast,
+h2 .blast,
+p .blast {
+  opacity: 0;
+  display: inline-block;
+  -webkit-transition: all 0.3s ease-out;
+  -o-transition: all 0.3s ease-out;
+  transition: all 0.3s ease-out;
+}
+
+h1 .blast:hover,
+h2 .blast:hover,
+p .blast:hover {
+  color: palette.$accent-yellow;
+}
+
+@-webkit-keyframes bounceIn {
+
+  0%,
+  100%,
+  20%,
+  40%,
+  60%,
+  80% {
+    -webkit-transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  0% {
+    opacity: 0;
+    -webkit-transform: scale3d(0.3, 0.3, 0.3);
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  20% {
+    -webkit-transform: scale3d(1.1, 1.1, 1.1);
+    transform: scale3d(1.1, 1.1, 1.1);
+  }
+
+  40% {
+    -webkit-transform: scale3d(0.9, 0.9, 0.9);
+    transform: scale3d(0.9, 0.9, 0.9);
+  }
+
+  60% {
+    opacity: 1;
+    -webkit-transform: scale3d(1.03, 1.03, 1.03);
+    transform: scale3d(1.03, 1.03, 1.03);
+  }
+
+  80% {
+    -webkit-transform: scale3d(0.97, 0.97, 0.97);
+    transform: scale3d(0.97, 0.97, 0.97);
+  }
+
+  100% {
+    opacity: 1;
+    -webkit-transform: scale3d(1, 1, 1);
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes bounceIn {
+
+  0%,
+  100%,
+  20%,
+  40%,
+  60%,
+  80% {
+    -webkit-transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    -o-transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  0% {
+    opacity: 0;
+    -webkit-transform: scale3d(0.3, 0.3, 0.3);
+    -ms-transform: scale3d(0.3, 0.3, 0.3);
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  20% {
+    -webkit-transform: scale3d(1.1, 1.1, 1.1);
+    -ms-transform: scale3d(1.1, 1.1, 1.1);
+    transform: scale3d(1.1, 1.1, 1.1);
+  }
+
+  40% {
+    -webkit-transform: scale3d(0.9, 0.9, 0.9);
+    -ms-transform: scale3d(0.9, 0.9, 0.9);
+    transform: scale3d(0.9, 0.9, 0.9);
+  }
+
+  60% {
+    opacity: 1;
+    -webkit-transform: scale3d(1.03, 1.03, 1.03);
+    -ms-transform: scale3d(1.03, 1.03, 1.03);
+    transform: scale3d(1.03, 1.03, 1.03);
+  }
+
+  80% {
+    -webkit-transform: scale3d(0.97, 0.97, 0.97);
+    -ms-transform: scale3d(0.97, 0.97, 0.97);
+    transform: scale3d(0.97, 0.97, 0.97);
+  }
+
+  100% {
+    opacity: 1;
+    -webkit-transform: scale3d(1, 1, 1);
+    -ms-transform: scale3d(1, 1, 1);
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.bounceIn {
+  -webkit-animation-name: bounceIn;
+  animation-name: bounceIn;
+  -webkit-animation-duration: 0.75s;
+  animation-duration: 0.75s;
+}
+
+//#endregion
+
+//#region Responsive
+@media screen and (max-width: 1030px) {
+  section {
+    .section-header {
+      h1 {
+        font-size: 3rem;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 790px) {
+  section {
+    .section-header {
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 530px) {
+  section {
+    .section-header {
+      h1 {
+        font-size: 1.3rem;
+      }
+    }
+  }
+}
+
+// Móvil: el dock social nace cerrado y puede solaparse, no se le reserva hueco.
+@media screen and (max-width: 640px), screen and (max-height: 500px) {
+  section {
+    padding-inline: 1.25rem;
+  }
+}
+
+// Pantallas grandes: la raíz crece con el ancho (16px a 1920 → ~21px a 2560);
+// todo lo medido en rem escala con ella.
+@media screen and (min-width: 1920px) {
+  html {
+    font-size: clamp(100%, 0.8334vw, 133.4%);
+  }
+}
+
+//#endregion
+
+
+// #region Tema de servicio para el shell (/angular)
+// app.component alterna la clase theme-angular en <html> según el data
+// (theme: 'angular') de la ruta activa. Los defaults de todas las variables
+// viven en cada componente del shell — var(--x, valor-actual) — de modo que
+// sin clase el shell es idéntico en el resto de la web.
+//
+// OJO: los valores de custom properties NO se evalúan como SassScript; toda
+// expresión (tokens, rgba(), color.channel()) va interpolada con #{ }.
+.theme-angular {
+  --header-glass: #{rgba(palette.$angular-deep, 0.7)};
+  --header-border: #{rgba(palette.$angular-dark, 0.45)};
+  --header-glow-rgb: #{color.channel(palette.$angular-magenta, "red", $space: rgb)},
+    #{color.channel(palette.$angular-magenta, "green", $space: rgb)},
+    #{color.channel(palette.$angular-magenta, "blue", $space: rgb)};
+  --header-logo-mid: #{palette.$angular-violet};
+  --header-index: #{palette.$angular-magenta};
+  --header-focus: #{palette.$angular-magenta};
+  --dock-glass: #{rgba(palette.$angular-deep, 0.75)};
+  --dock-glow-rgb: #{color.channel(palette.$angular-magenta, "red", $space: rgb)},
+    #{color.channel(palette.$angular-magenta, "green", $space: rgb)},
+    #{color.channel(palette.$angular-magenta, "blue", $space: rgb)};
+  --dock-glow: #{palette.$angular-magenta};
+  --dock-inner-border: #{rgba(palette.$angular-magenta, 0.2)};
+  --dock-icon-linkedin: #{palette.$angular-violet};
+  --dock-focus-outer: #{palette.$angular-magenta};
+  --dock-focus-inner: #{palette.$angular-dark};
+  --footer-glass: #{rgba(palette.$angular-deep, 0.8)};
+  --footer-border: #{rgba(palette.$angular-dark, 0.5)};
+  --footer-separator: #{palette.$angular-dark};
+  --footer-soft: #{rgba(palette.$angular-soft, 0.8)};
+  --footer-accent: #{palette.$angular-soft};
+}
+
+// Tema de servicio para el shell (/n8n) — familia $n8n-* (marca oficial n8n).
+.theme-n8n {
+  --header-glass: #{rgba(palette.$n8n-deep, 0.7)};
+  --header-border: #{rgba(palette.$n8n-dark, 0.45)};
+  --header-glow-rgb: #{color.channel(palette.$n8n-rose, "red", $space: rgb)},
+    #{color.channel(palette.$n8n-rose, "green", $space: rgb)},
+    #{color.channel(palette.$n8n-rose, "blue", $space: rgb)};
+  --header-logo-mid: #{palette.$n8n-pink-light};
+  --header-index: #{palette.$n8n-rose};
+  --header-focus: #{palette.$n8n-rose};
+  --dock-glass: #{rgba(palette.$n8n-deep, 0.75)};
+  --dock-glow-rgb: #{color.channel(palette.$n8n-rose, "red", $space: rgb)},
+    #{color.channel(palette.$n8n-rose, "green", $space: rgb)},
+    #{color.channel(palette.$n8n-rose, "blue", $space: rgb)};
+  --dock-glow: #{palette.$n8n-rose};
+  --dock-inner-border: #{rgba(palette.$n8n-rose, 0.2)};
+  --dock-icon-linkedin: #{palette.$n8n-pink-light};
+  --dock-focus-outer: #{palette.$n8n-rose};
+  --dock-focus-inner: #{palette.$n8n-dark};
+  --footer-glass: #{rgba(palette.$n8n-deep, 0.8)};
+  --footer-border: #{rgba(palette.$n8n-dark, 0.5)};
+  --footer-separator: #{palette.$n8n-dark};
+  --footer-soft: #{rgba(palette.$n8n-pink-light, 0.8)};
+  --footer-accent: #{palette.$n8n-pink-light};
+}
+
+// Tema de servicio para el shell (/tutoring) — familia $discord-* (marca Discord).
+.theme-tutoring {
+  // Fondo de página Discord — petición explícita del usuario (2026-11-21;
+  // regla AGENTS 2026-11-17: el fondo solo cambia donde el usuario lo pide).
+  --page-bg-start: #{palette.$discord-terminal};
+  --page-bg-end: #{palette.$discord-bg};
+  --header-glass: #{rgba(palette.$discord-bg, 0.7)};
+  --header-border: #{rgba(palette.$discord-panel, 0.45)};
+  --header-glow-rgb: #{color.channel(palette.$discord-blurple, "red", $space: rgb)},
+    #{color.channel(palette.$discord-blurple, "green", $space: rgb)},
+    #{color.channel(palette.$discord-blurple, "blue", $space: rgb)};
+  --header-logo-mid: #{palette.$discord-link};
+  --header-index: #{palette.$discord-blurple};
+  --header-focus: #{palette.$discord-blurple};
+  --dock-glass: #{rgba(palette.$discord-bg, 0.75)};
+  --dock-glow-rgb: #{color.channel(palette.$discord-blurple, "red", $space: rgb)},
+    #{color.channel(palette.$discord-blurple, "green", $space: rgb)},
+    #{color.channel(palette.$discord-blurple, "blue", $space: rgb)};
+  --dock-glow: #{palette.$discord-blurple};
+  --dock-inner-border: #{rgba(palette.$discord-blurple, 0.2)};
+  --dock-icon-linkedin: #{palette.$discord-link};
+  --dock-focus-outer: #{palette.$discord-blurple};
+  --dock-focus-inner: #{palette.$discord-panel};
+  --footer-glass: #{rgba(palette.$discord-bg, 0.8)};
+  --footer-border: #{rgba(palette.$discord-panel, 0.5)};
+  --footer-separator: #{palette.$discord-panel};
+  --footer-soft: #{rgba(palette.$discord-link, 0.8)};
+  --footer-accent: #{palette.$discord-link};
+}
+// #endregion

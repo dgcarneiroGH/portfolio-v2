@@ -1,0 +1,42 @@
+<div class="sections-page">
+  <!--
+    Envoltorios <div> (no <section>) para no heredar los estilos globales de
+    section de styles.scss (display:flex + padding 5.5rem), que ya aplican a
+    la <section> raíz de cada feature y compensan el header fijo. Los ids
+    coinciden con SECTIONS (sections.constants.ts) y son el ancla del
+    scroll-spy y de scrollIntoView.
+  -->
+  <div class="sections-page__section" id="home">
+    <app-home />
+  </div>
+
+  <div class="sections-page__section">
+    @if (mounted() > 1) {
+      <app-differentiation-radar />
+    }
+  </div>
+
+  <div class="sections-page__section" id="services">
+    @if (mounted() > 2) {
+      <app-services />
+    }
+  </div>
+
+  <div class="sections-page__section" id="success-cases">
+    @if (mounted() > 3) {
+      <app-success-cases />
+    }
+  </div>
+
+  <div class="sections-page__section" id="reviews">
+    @if (mounted() > 4) {
+      <app-reviews />
+    }
+  </div>
+
+  <div class="sections-page__section" id="contact">
+    @if (mounted() > 5) {
+      <app-contact />
+    }
+  </div>
+</div>

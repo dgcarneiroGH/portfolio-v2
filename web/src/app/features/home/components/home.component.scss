@@ -1,0 +1,293 @@
+@use "src/styles/_palette" as palette;
+
+.home {
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.home-content {
+  position: relative;
+  z-index: 1;
+  width: min(87.5rem, 100%);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin-block: auto;
+}
+
+.intro,
+.showcase {
+  min-width: 0;
+}
+
+.intro>* {
+  animation: rise-in 0.7s ease backwards;
+}
+
+.intro>*:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.intro>*:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.intro>*:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.intro>*:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+.home-title {
+  font-size: clamp(1.8rem, 3.4vw, 3.4rem);
+  line-height: 1.1;
+  margin: 0;
+}
+
+
+.home-subtitle {
+  margin-top: 0.75rem;
+  font-size: 1.35rem;
+  color: palette.$text-primary;
+}
+
+.home-description {
+  margin-top: 1.25rem;
+  max-width: 46ch;
+  line-height: 1.7;
+  color: palette.$text-secondary;
+}
+
+.home-skills {
+  display: block;
+  margin-top: 1.5rem;
+}
+
+.home-cta {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cta-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.cta--primary {
+  background: linear-gradient(135deg,
+      palette.$accent-sky 0%,
+      palette.$accent-cyan 100%);
+  color: palette.$azure-deep;
+  box-shadow: 0 0 24px rgba(palette.$accent-cyan, 0.45);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 32px rgba(palette.$accent-cyan, 0.6);
+  }
+}
+
+.showcase {
+  position: absolute;
+  right: 0;
+  top: -11vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: rise-in 0.8s 0.3s ease backwards;
+}
+
+.character {
+  position: absolute;
+  bottom: -2rem;
+  right: 0.75rem;
+  z-index: 2;
+  // Ambos fotogramas ocupan la misma celda: mismo tamaño y posición.
+  display: grid;
+  width: clamp(8.5rem, 13.5vw, 11.875rem);
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.45));
+  animation: float 5.5s ease-in-out infinite;
+}
+
+// El fotograma entrante aparece antes de que se vaya el saliente, para que el
+// personaje no se transparente a mitad del fundido.
+.character-frame {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.character-frame--idle {
+  transition: opacity 0.25s ease;
+}
+
+.character-frame--hover {
+  opacity: 0;
+  transition: opacity 0.25s ease 0.12s;
+}
+
+.character:hover {
+  .character-frame--idle {
+    opacity: 0;
+    transition-delay: 0.12s;
+  }
+
+  .character-frame--hover {
+    opacity: 1;
+    transition-delay: 0s;
+  }
+}
+
+.home-mountains {
+  position: absolute;
+  z-index: 0;
+  bottom: 0;
+  left: 0;
+  height: 47vh;
+  width: 100%;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+//#region Responsive
+@media screen and (max-height: 880px) {
+  .showcase {
+    top: -8vh;
+  }
+}
+
+@media screen and (max-width: 1150px) {
+  .showcase {
+    display: none;
+  }
+
+  .home-content {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .home-description {
+    max-width: 60ch;
+    // Caja centrada: sin esto, el párrafo (más estrecho que la columna)
+    // queda pegado a la izquierda aunque el texto esté centrado.
+    margin-inline: auto;
+  }
+
+  .home-cta,
+  .home-skills .skills {
+    align-items: center;
+  }
+
+  .home-cta {
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 780px) {
+  .home {
+    padding-top: 6rem;
+  }
+
+  .home-subtitle {
+    font-size: 1.1rem;
+  }
+}
+
+@media screen and (max-width: 580px) {
+  .home {
+    padding-top: 5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .home-description {
+    margin-top: 1rem;
+  }
+
+  .home-skills {
+    margin-top: 1.25rem;
+  }
+
+  .home-cta {
+    margin-top: 1.5rem;
+  }
+
+  .cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 580px) and (max-height: 700px) {
+  .home-subtitle {
+    margin-top: 0.5rem;
+  }
+
+  .home-description {
+    margin-top: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .home-skills {
+    margin-top: 0.875rem;
+    --skill-pill-padding-block: 0.25rem;
+    --skill-list-gap: 0.375rem;
+  }
+
+  .home-cta {
+    margin-top: 1rem;
+  }
+
+  .cta {
+    padding: 0.65rem 1.6rem;
+  }
+}
+
+//#endregion

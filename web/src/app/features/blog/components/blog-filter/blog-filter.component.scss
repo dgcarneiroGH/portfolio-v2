@@ -1,0 +1,56 @@
+@use "src/styles/_palette" as palette;
+@use "src/styles/_fonts" as fonts;
+@use "src/styles/_glass" as glass;
+
+.filter-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.5rem;
+
+  background: rgba(palette.$surface-card, 0.5);
+  color: palette.$text-secondary;
+  border: none;
+  border-radius: 9999px;
+  @include glass.inner-border;
+
+  font-family: fonts.$heading;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+  letter-spacing: 0.025em;
+  text-align: center;
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    outline-color 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover:not(.active) {
+    color: palette.$text-primary;
+    outline-color: rgba(palette.$text-primary, 0.25);
+  }
+
+  &.active {
+    background: palette.$amber-glow;
+    color: palette.$amber-dark;
+    font-weight: 700;
+    outline-color: transparent;
+    box-shadow: 0 0 20px rgba(palette.$amber-glow, 0.35);
+  }
+
+  &:focus-visible {
+    outline: 2px solid palette.$focus-blue;
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,185 @@
+@use "src/styles/_palette" as palette;
+@use "src/styles/_fonts" as fonts;
+@use "src/styles/_glass" as glass;
+@use "src/styles/_shadows" as shadows;
+
+.success-case {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+  max-width: 60rem;
+  padding: 2rem;
+  @include glass.glass-surface(rgba(palette.$azure-deep, 0.7));
+  border-radius: 1rem;
+  @include glass.inner-border(rgba(255, 255, 255, 0.05));
+  @include shadows.shadow-card;
+}
+
+.case-cover {
+  display: none;
+  width: 100%;
+  height: 13rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  @include glass.inner-border(rgba(255, 255, 255, 0.1));
+  @include shadows.shadow-md;
+  background: var(--dynamic-gradient,
+      linear-gradient(135deg,
+        palette.$background-gradient-start 0%,
+        palette.$background-gradient-end 100%));
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) inset;
+  }
+}
+
+// Agrupa imagen + metadatos; en <1024px la imagen está oculta y apila el texto.
+.case-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+}
+
+.case-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+}
+
+.case-title {
+  width: 100%;
+  text-align: center;
+  // Evita que palabras largas se recorten en tarjetas estrechas (móvil).
+  overflow-wrap: anywhere;
+
+  margin: 0;
+  color: palette.$text-primary;
+  font-family: fonts.$heading;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+}
+
+.case-year {
+  margin: 0;
+  color: palette.$text-secondary;
+  font-family: fonts.$mono;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.case-year-label {
+  color: palette.$accent-azure;
+}
+
+.case-techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+.case-blocks {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.case-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.case-block-title {
+  margin: 0;
+  color: palette.$accent-azure;
+  font-family: fonts.$heading;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+}
+
+.case-block-text {
+  margin: 0;
+  color: palette.$text-secondary;
+  font-family: fonts.$body;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.case-link {
+  color: palette.$accent-blue;
+  font-family: fonts.$mono;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+
+  &:focus-visible {
+    outline: 2px solid palette.$focus-blue;
+    outline-offset: 2px;
+  }
+}
+
+//#region Responsive
+@media screen and (max-width: 640px) {
+  .success-case {
+    padding: 1.25rem;
+  }
+
+  // Evita partir palabras del título en tarjetas estrechas.
+  .case-title {
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .case-header {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    column-gap: 1.5rem;
+    align-items: center; // El texto se centra frente a la imagen (13rem del base).
+  }
+
+  .case-cover {
+    display: block;
+    position: relative;
+
+    img {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      width: calc(100% - 1.5rem);
+      height: calc(100% - 1.5rem);
+    }
+  }
+
+  .case-title {
+    text-align: left;
+  }
+
+  .case-blocks {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+//#endregion

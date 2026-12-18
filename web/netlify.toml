@@ -1,0 +1,44 @@
+# Monorepo: este archivo vive en web/. En Netlify, "Base directory" = web.
+# Rutas (publish, functions) relativas a web/.
+[build]
+  base = "web"
+  # Solo reconstruye si cambia algo dentro de web/ (los cambios en studio/ no disparan deploy).
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+  command = "npm install && npm run build:prod"
+  publish = "dist/portfolio/browser"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NETLIFY_SKIP_ANGULAR_RUNTIME = "true"
+
+[functions]
+  node_bundler = "esbuild"
+
+# JS y CSS llevan hash en el nombre: se pueden cachear para siempre.
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Sin hash en el nombre: caché larga, pero revalidable al cabo de 30 días.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.csr.html"
+  status = 200
+  force = false

@@ -1,0 +1,38 @@
+<section class="about" aria-labelledby="about-heading">
+  <article class="about-article">
+    <h2 id="about-heading" class="about-title"><app-highlight-text [text]="'ABOUT.TITLE' | translate" /></h2>
+
+    @for (block of blocks; track block.imgBase; let isFirstBlock = $first) {
+      <div class="about-block">
+        <figure
+          class="about-figure"
+          [class.about-figure--left]="block.side === 'left'"
+          [class.about-figure--right]="block.side === 'right'"
+        >
+          <img
+            [src]="'assets/images/photos/' + block.imgBase + '-480.avif'"
+            [srcset]="
+              'assets/images/photos/' + block.imgBase + '-480.avif 480w, ' +
+              'assets/images/photos/' + block.imgBase + '-960.avif 960w'
+            "
+            sizes="(max-width: 760px) 92vw, 22rem"
+            [alt]="block.altKey | translate"
+            width="480"
+            height="288"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+        @for (text of block.paragraphKey | translate | paragraphs; track $index; let firstText = $first) {
+          <p class="about-text" [class.about-lead]="isFirstBlock && firstText"><app-highlight-text [text]="text" /></p>
+        }
+      </div>
+    }
+
+    <div class="about-outro">
+      @for (text of closingKey | translate | paragraphs; track $index) {
+        <p class="about-text about-closing"><app-highlight-text [text]="text" /></p>
+      }
+    </div>
+  </article>
+</section>

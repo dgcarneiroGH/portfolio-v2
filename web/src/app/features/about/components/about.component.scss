@@ -1,0 +1,132 @@
+@use "src/styles/_palette" as palette;
+@use "src/styles/_fonts" as fonts;
+
+// Artículo tipo blog: una columna de lectura sobre el fondo por defecto de la
+// app (sin fondo propio), con fotos que flotan alternando lado.
+.about {
+  width: 100%;
+  padding: 6.5rem 3rem 5rem 5.5rem;
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.about-article {
+  width: min(52rem, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+// #region Title
+.about-title {
+  margin: 0;
+  font-family: fonts.$heading;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  color: palette.$text-primary;
+}
+
+
+// #endregion
+
+// #region Blocks
+// flow-root contiene el float de la foto: cada bloque cierra su propio
+// contexto y la foto siguiente nunca se solapa con el texto anterior.
+.about-block {
+  display: flow-root;
+}
+
+.about-figure {
+  width: 22rem;
+  max-width: 45%;
+  margin: 0.25rem 0 1rem;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 3;
+    object-fit: cover;
+    border-radius: 7rem;
+  }
+
+  &--left {
+    float: left;
+    margin-right: 2rem;
+  }
+
+  &--right {
+    float: right;
+    margin-left: 2rem;
+  }
+}
+
+// #endregion
+
+// #region Text
+.about-text {
+  margin: 0;
+  color: palette.$text-primary;
+  font-family: fonts.$body;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  text-align: left;
+  // Respeta los saltos de línea de las traducciones (\n); colapsa espacios repetidos.
+  white-space: pre-line;
+}
+
+// Separación entre párrafos de un mismo bloque (traducciones multipárrafo).
+.about-text + .about-text {
+  margin-top: 1rem;
+}
+
+.about-lead {
+  font-size: 1.25rem;
+}
+
+.about-closing {
+  font-style: italic;
+}
+
+// #endregion
+
+// #region Responsive
+@media screen and (max-width: 980px) {
+  .about {
+    // El padding-left de 5.5rem reserva el hueco del rail social fijo.
+    padding: 6rem 1.5rem 4rem 5.5rem;
+  }
+}
+
+@media screen and (max-width: 640px), screen and (max-height: 500px) {
+  .about {
+    padding-inline: 1.25rem;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .about-article {
+    gap: 2.5rem;
+  }
+
+  // Sin espacio para rodear la foto: ancho completo sobre su párrafo.
+  .about-figure,
+  .about-figure--left,
+  .about-figure--right {
+    float: none;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 1.25rem;
+  }
+
+  .about-title {
+    font-size: 1.75rem;
+  }
+
+  .about-lead {
+    font-size: 1.125rem;
+  }
+}
+
+// #endregion

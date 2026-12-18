@@ -1,0 +1,49 @@
+@use "src/styles/_palette" as palette;
+@use "src/styles/_elements" as elements;
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skills-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  @include elements.eyebrow($font-size: 0.75rem, $weight: 700, $spacing: 0.12em);
+  color: palette.$text-secondary;
+}
+
+.skills-label-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: palette.$accent-cyan;
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--skill-list-gap, 0.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: var(--skill-pill-padding-block, 0.35rem) 0.8rem;
+  border: 1px solid palette.$azure-border;
+  border-radius: 0.5rem;
+  background: rgba(palette.$surface-pill, 0.8);
+  color: palette.$text-primary;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.skill-pill-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}

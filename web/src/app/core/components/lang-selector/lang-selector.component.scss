@@ -1,0 +1,103 @@
+@use "src/styles/_palette" as palette;
+@use "src/styles/_fonts" as fonts;
+@use "src/styles/_glass" as glass;
+
+// Single-use component: it only lives inside the header's .header-lang pill.
+// The pill surface (background, hover, open state) is painted by
+// header.component.scss; this file owns everything inside the pill. Colours are
+// intentionally not themed per section; height comes from --header-pill-height.
+.lang-selector-container {
+  position: relative;
+
+  .container-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--header-pill-height, 2.25rem);
+    margin: 0;
+    padding: 0 12px;
+    border-radius: 9999px;
+    cursor: pointer;
+
+    border: none;
+    background: transparent;
+  }
+
+  .selected-language {
+    align-items: center;
+    color: palette.$green-soft;
+    display: flex;
+    font-family: fonts.$mono;
+    font-size: 0.8rem;
+    font-weight: 600;
+    gap: 0.3rem;
+  }
+
+  .flag-icon {
+    display: inline-block;
+    vertical-align: -0.2em;
+    border-radius: 0.15em;
+    width: 1.3rem;
+    height: 0.9rem;
+  }
+
+  .lang-selector-options {
+    list-style: none;
+    padding: 6px;
+    transition:
+      max-height 0.4s ease-in-out,
+      opacity 0.3s ease-in-out;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 10;
+    min-width: 9.25rem;
+    @include glass.glass-surface(palette.$surface-pill, 6px);
+    border: 1px solid rgba(palette.$green-soft, 0.3);
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+
+    li.lang {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: palette.$text-secondary;
+      font-family: fonts.$mono;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1rem;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition:
+        background 0.15s ease,
+        color 0.15s ease,
+        opacity 0.15s ease;
+    }
+
+    li.lang:hover,
+    li.lang:focus-visible {
+      background: rgba(palette.$azure-border, 0.55);
+      color: palette.$text-primary;
+      opacity: 1;
+    }
+  }
+}
+
+.visible {
+  opacity: 1;
+  max-height: 31.25rem;
+}
+.hidden {
+  opacity: 0;
+  max-height: 0;
+  pointer-events: none;
+}
+
+// Flag-only language pill on small screens (a11y label lives on the trigger)
+@media screen and (max-width: 480px) {
+  .lang-label {
+    display: none;
+  }
+}

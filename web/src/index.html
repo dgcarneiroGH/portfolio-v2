@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/inter-400.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/space-grotesk-400.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/space-grotesk-700.woff2"
+      crossorigin
+    />
+    <!-- Enlaces antiguos con almohadilla (/#/blog) → ruta real, antes de arrancar Angular -->
+    <script>
+      if (location.hash.startsWith('#/')) {
+        location.replace('/' + location.hash.slice(2).replace(/^\/+/, ''));
+      }
+    </script>
+    <!--
+      Precarga del hero solo en las rutas del one-pager (en el resto sería
+      descarga desperdiciada). Mismo srcset/sizes que el <img> de home: el
+      navegador precarga justo la variante que va a usar.
+    -->
+    <script>
+      if (/^\/(success-cases|reviews|contact)?$/.test(location.pathname)) {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.type = 'image/avif';
+        link.imageSrcset =
+          '/assets/images/mountains-768.avif 768w, /assets/images/mountains-1440.avif 1440w';
+        link.imageSizes = '100vw';
+        link.fetchPriority = 'high';
+        document.head.appendChild(link);
+      }
+    </script>
+
+    <meta charset="utf-8" />
+    <meta
+      name="description"
+      content="Desarrollador front-end freelance: migraciones a Angular, automatizaciones n8n para músicos y autónomos y tutorías de DAW/DAM."
+    />
+    <title>Nomacoda | Desarrollo Angular y automatizaciones n8n</title>
+    <!-- Valores de partida para redes sociales (no ejecutan JavaScript); cada ruta los actualiza -->
+    <meta property="og:site_name" content="Nomacoda" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nomacoda | Desarrollo Angular y automatizaciones n8n" />
+    <meta property="og:description" content="Desarrollador front-end freelance: migraciones a Angular, automatizaciones n8n para músicos y autónomos y tutorías de DAW/DAM." />
+    <meta property="og:image" content="https://nomacoda.com/assets/images/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Nomacoda",
+        "url": "https://nomacoda.com/",
+        "image": "https://nomacoda.com/assets/images/og-image.jpg",
+        "description": "Desarrollador front-end freelance: migraciones a Angular, automatizaciones n8n para músicos y autónomos y tutorías de DAW/DAM.",
+        "founder": {
+          "@type": "Person",
+          "name": "Diego Carneiro",
+          "sameAs": ["https://www.linkedin.com/in/nomacoda/", "https://github.com/dgcarneiroGH"]
+        }
+      }
+    </script>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  </head>
+
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

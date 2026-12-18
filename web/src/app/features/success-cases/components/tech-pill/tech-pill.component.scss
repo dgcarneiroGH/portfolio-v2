@@ -1,0 +1,13 @@
+@use "src/styles/_palette" as palette;
+@use "src/styles/_fonts" as fonts;
+@use "src/styles/_elements" as elements;
+
+:host {
+  @include elements.pill($padding: 0.25rem 0.625rem);
+  background: palette.$azure-border;
+  color: palette.$accent-azure;
+  font-family: fonts.$mono;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+}

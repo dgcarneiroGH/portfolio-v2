@@ -1,0 +1,58 @@
+<article
+  class="success-case"
+  [class.is-active]="active()"
+  [attr.aria-hidden]="!active()"
+  [attr.aria-roledescription]="'slide'"
+  [attr.aria-label]="'SUCCESS_CASES.SLIDE_LABEL'
+    | translate: { current: index() + 1, total: total(), name: successCase().name }"
+  [style.--dynamic-gradient]="gradient()"
+>
+  <div class="case-header">
+    <div class="case-cover">
+      <img
+        [src]="successCase().coverImgSrc + '.avif'"
+        [alt]="successCase().altKey | translate"
+        loading="lazy"
+      />
+    </div>
+
+    <div class="case-info">
+      <h3 class="case-title">{{ successCase().name }}</h3>
+
+      <p class="case-year">
+        <span class="case-year-label">{{ 'SUCCESS_CASES.DETAIL_YEAR' | translate }}:</span>
+        {{ successCase().year }}
+      </p>
+
+      <ul class="case-techs" [attr.aria-label]="'SUCCESS_CASES.DETAIL_TECH' | translate">
+        @for (tech of successCase().technologies; track tech) {
+          <li app-tech-pill [label]="tech"></li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="case-blocks">
+    <div class="case-block">
+      <h4 class="case-block-title">{{ 'SUCCESS_CASES.PROBLEM_LABEL' | translate }}</h4>
+      <div class="case-block-text" [innerHTML]="successCase().problem | translate"></div>
+    </div>
+
+    <div class="case-block">
+      <h4 class="case-block-title">{{ 'SUCCESS_CASES.SOLUTION_LABEL' | translate }}</h4>
+      <div class="case-block-text" [innerHTML]="successCase().solution | translate"></div>
+    </div>
+  </div>
+
+  @if (successCase().url; as caseUrl) {
+    <a
+      class="case-link"
+      [href]="caseUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      [attr.tabindex]="active() ? null : -1"
+    >
+      {{ 'SUCCESS_CASES.VIEW_PROJECT' | translate: { name: successCase().name } }}
+    </a>
+  }
+</article>

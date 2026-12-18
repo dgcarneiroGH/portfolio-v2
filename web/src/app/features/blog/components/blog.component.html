@@ -1,0 +1,107 @@
+<section class="blog">
+  <!-- Loading state -->
+  @if (loading()) {
+    <div class="loading-container">
+      <app-loading />
+    </div>
+  }
+
+  <!-- Error state -->
+  @if (hasError()) {
+    <div class="error-container">
+      <p>{{ "BLOG.ERROR" | translate }}</p>
+      <button (click)="clearError()">
+        {{ "BLOG.CLEAR_ERROR" | translate }}
+      </button>
+      <button (click)="refreshPosts()">{{ "BLOG.RETRY" | translate }}</button>
+    </div>
+  }
+
+  <!-- Dashboard -->
+  @if (!loading() && !hasError()) {
+    @let viewModel = vm();
+
+    @if (!viewModel.hasSlug) {
+      <div class="blog-list">
+        <div class="blog-list__container">
+          <div
+            class="blog-list__glow blog-list__glow--green"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="blog-list__glow blog-list__glow--orange"
+            aria-hidden="true"
+          ></div>
+
+          <header class="blog-hero">
+            <h1 class="blog-hero__title"><app-highlight-text [text]="'BLOG.TITLE' | translate" /></h1>
+            <p
+              class="blog-hero__subtitle"
+              [innerHTML]="'BLOG.SUBTITLE' | translate"
+            ></p>
+
+            <div class="blog-hero__filters">
+              <app-blog-filter (filterChange)="onFilterChange($event)" />
+            </div>
+          </header>
+
+          <div class="blog-cards-container">
+            @for (post of viewModel.posts; track post.id) {
+              <app-post-card
+                [featured]="$first"
+                [currentLocale]="viewModel.currentLocale"
+                [title]="post.title"
+                [date]="post.publishedAt"
+                [image]="post.image"
+                [excerpt]="post.excerpt"
+                [slug]="post.slug"
+                [category]="post.category"
+              />
+            } @empty {
+              <p>{{ "BLOG.NO_POSTS" | translate }}</p>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Post -->
+    @if (viewModel.hasSlug && viewModel.selectedPost; as post) {
+      <app-blog-article
+        [post]="post"
+        [previous]="viewModel.previousPost"
+        [next]="viewModel.nextPost"
+        [currentLocale]="viewModel.currentLocale"
+      />
+    }
+
+    <!-- Unknown post -->
+    @if (viewModel.hasSlug && !viewModel.selectedPost) {
+      <div class="section-container">
+        <div class="blog-post blog-post--not-found">
+          <a
+            class="blog-post__header__back-btn"
+            routerLink="/blog"
+            [attr.aria-label]="'BLOG.BACK_TO_BLOG_ARIA' | translate"
+          >
+            <img
+              src="assets/images/icons/back_arrow.avif"
+              [alt]="'BLOG.BACK_TO_BLOG' | translate"
+            />
+          </a>
+          <h2 class="blog-post__title">
+            {{ "ERROR_404.TITLE" | translate }}
+          </h2>
+          <img
+            class="blog-post__image"
+            src="assets/images/nomacoda/error_404.avif"
+            [alt]="'ERROR_404.IMAGE_ALT' | translate"
+          />
+          <p>
+            {{ "ERROR_404.BODY" | translate }}
+          </p>
+        </div>
+      </div>
+    }
+  }
+</section>

@@ -1,0 +1,121 @@
+// Palette — tokens de color. Derivadas: rgba(palette.$token, α).
+
+// Fondo global
+$background-gradient-start: #0f3254;
+$background-gradient-end: #115f51;
+
+// Superficies (de más oscura a más clara)
+$surface-brand: #001429;
+$surface-dock: #041424;
+$surface-code-deep: #071018;
+$surface-pill: #081a2c;
+$surface-code: #0b1622;
+$surface-blog-mid: #001c37;
+$surface-card: #00213e;
+$surface-action: #052b4d;
+$surface-sidebar: #f6f8fa;
+
+// Azure (header/footer)
+$azure-deep: #000f21;
+$azure-border: #143658;
+
+// Texto
+$text-primary: #f0f4f8;
+$text-secondary: #a0bbd8;
+$text-red: #ff8a80;
+
+// Acentos (azules → verde → amarillo → rosa)
+$focus-blue: #005fcc;
+$accent-blue: #29b6f6;
+$accent-blue-light: #90caf9;
+$accent-azure: #81cfff;
+$accent-sky: #00a9e8;
+$accent-cyan: #06b6d2;
+$cyan-glow: #00f2fe;
+$accent-green: #2ecc71;
+$accent-yellow: #ffa726;
+$accent-rose: #f472b6;
+$accent-red-soft: #fb7185;
+
+// Colores de las tarjetas de servicios (el nombre identifica la tecnología)
+// Familia Angular — basada en el gradiente del logo (#ff0080 → #a12dfd),
+// de más oscura a más clara.
+$angular-deep: #200514; // Fondo de la tarjeta del wizard (violeta profundo)
+$angular-dark: #3d0f33; // Superficies: opciones, botones, avisos (magenta-violeta oscuro)
+$angular-magenta: #ff0080; // Magenta del gradiente del logo Angular (acento principal)
+$angular-violet: #a12dfd; // Violeta del gradiente del logo Angular (intercambiable con el magenta)
+$angular-soft: #d9a3d6; // Texto secundario tintado de la página Angular
+$n8n-pink: #ff91ac; // Rosa de la tarjeta n8n del one-pager — elección del usuario (2026-11-19)
+
+// Familia n8n de la página /n8n — basada en la marca oficial n8n (2026-11-20):
+// Pink #EA4B71 (primary), Light Pink #FFB3C7 (secondary) y Orange #F5A623
+// (accent), de más oscura a más clara.
+$n8n-rose: #ea4b71; // Rosa primario de marca — CTA, glows, foco y cables de /n8n
+$n8n-pink-light: #ffb3c7; // Rosa claro secundario — highlight del título y acentos
+$n8n-orange: #f5a623; // Naranja de marca — detalles mono (hints payload/target, contador)
+$n8n-deep: #241016; // Fondo de la tarjeta del workflow (rosa profundo)
+$n8n-dark: #461b25; // Superficies internas: inputs, pins, avisos (rosa oscuro)
+$n8n-pink-mid: #ff6b8b; // Rosa medio — hover del CTA (diseño Figma 2026-11)
+$n8n-soft: #e0aebd; // Texto secundario tintado de la página N8N
+
+// Familia Discord de la página /tutoring (mock 2026-11-21), de más profunda
+// a más clara. Blurple = acento principal (bordes/prompt/CTA).
+$discord-bg: #1e2124; // Fondo de la ventana IDE / deep del tema
+$discord-panel: #202225; // Sidebar, tabs, status bar / dark del tema
+$discord-terminal: #181a1b; // Fondo del cuerpo del terminal
+$discord-surface: #282b30; // Superficie 2: cajas, hovers, botón restart
+$discord-border: #36393e; // Bordes, tab activa, divisores
+$discord-input: #424549; // Fondo del input del CLI / elementos destacados
+$discord-blurple: #7289da; // Acento principal
+$discord-success: #43b581; // [OK], ✔, confirmaciones
+$discord-warning: #faa61a; // ★, comando ejecutado
+$discord-info: #00d2ff; // Marcadores ? / i
+$discord-muted: #94a3b8; // Texto secundario
+$discord-cursor: #57f287; // Cursor parpadeante
+$discord-link: #81cfff; // Valores destacados / texto pequeño sobre oscuro
+$discord-red: #ed4245; // Semáforo rojo decorativo
+
+// Verdes suaves
+$green-soft: #8ed4c2;
+$green-mint: #aaf0de;
+$green-soft-ink: #00382e; // Texto sobre $green-soft (badges/CTAs del wizard, mock Figma 2026-11)
+
+// Ámbar y marrón (blog/footer)
+$amber-glow: #ffb961;
+$amber-text: #fcd34d;
+$amber-dot: #fbbf24;
+$amber-ink: #472a00;
+$amber-outline: #784a00;
+$amber-dark: #2b1700;
+$brown-btn-start: #2c1a0e;
+$brown-btn-mid: #462c16;
+$brown-btn-end: #201308;
+
+// Ventana de código
+$code-teal: #00bfa5;
+$code-string: #ffab70;
+$code-comment: #94a3b8;
+$code-comment-strong: #cbd5e1;
+$mac-dot-green: #28c840;
+$mac-dot-yellow: #febc2e;
+$mac-dot-red: #ff5f57;
+
+// Mensajes accesibles
+$accessible-success: $accent-green;
+$accessible-warning: $accent-yellow;
+$accessible-error: $text-red;
+$accessible-info: $accent-blue;
+$msg-success-bg: #28a745;
+$msg-warning-bg: #ffc107;
+$msg-error-bg: #dc3545;
+$msg-info-bg: #17a2b8;
+$msg-warning-text: #856404;
+$msg-info-text: #0c5460;
+
+// Neutros y alto contraste
+$neutral-100: #e2e8f0;
+$neutral-900: #1c1c1c;
+$accent-blue-high: #1a5276;
+$accent-green-high: #1e8449;
+$accent-yellow-high: #e67e22;
+$text-red-high: #d32f2f;

@@ -1,0 +1,340 @@
+@use "src/styles/_palette" as palette;
+@use "src/styles/_fonts" as fonts;
+@use "src/styles/_glass" as glass;
+@use "src/styles/_shadows" as shadows;
+
+.header {
+  padding: 8px 24px 8px 64px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 48px;
+  @include glass.glass-surface(var(--header-glass, rgba(palette.$azure-deep, 0.7)), 6px);
+  border-bottom: 1px solid var(--header-border, rgba(palette.$azure-border, 0.4));
+}
+
+// #region Brand
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:hover .brand-logo {
+    box-shadow:
+      0 4px 6px -4px rgba(var(--header-glow-rgb, 41, 182, 246), 0.2),
+      0 10px 15px -3px rgba(var(--header-glow-rgb, 41, 182, 246), 0.2),
+      0 0 12px rgba(palette.$accent-yellow, 0.45);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--header-focus, palette.$focus-blue);
+    outline-offset: 2px;
+  }
+}
+
+.brand-logo {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 1.5px;
+  background: linear-gradient(135deg,
+      palette.$green-soft 0%,
+      var(--header-logo-mid, palette.$accent-sky) 50%,
+      palette.$background-gradient-end 100%);
+  border-radius: 12px;
+  box-shadow:
+    0 4px 6px -4px rgba(var(--header-glow-rgb, 41, 182, 246), 0.2),
+    0 10px 15px -3px rgba(var(--header-glow-rgb, 41, 182, 246), 0.2);
+  display: flex;
+}
+
+.brand-logo-inner {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: palette.$surface-brand;
+  border-radius: 10px;
+  color: palette.$green-soft;
+  font-family: fonts.$mono;
+  font-size: 0.875rem;
+  font-weight: 900;
+  line-height: 1.25rem;
+  letter-spacing: 0.7px;
+  text-align: center;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.brand-name {
+  color: palette.$text-primary;
+  font-family: fonts.$heading;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+}
+
+.brand-subtitle {
+  color: palette.$text-secondary;
+  font-family: fonts.$mono;
+  font-size: 0.625rem;
+  font-weight: 400;
+  line-height: 0.9375rem;
+  letter-spacing: 0.5px;
+}
+
+// #endregion
+
+// #region Nav
+.header-nav {
+  ul {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+
+  .nav-index {
+    color: var(--header-index, palette.$accent-blue);
+    font-family: fonts.$mono;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1rem;
+  }
+
+  .nav-label {
+    color: palette.$text-secondary;
+    font-family: fonts.$mono;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1rem;
+    letter-spacing: 0.3px;
+    // 5 enlaces: evita que "Sobre mí" / "Contacto" partan en dos líneas en la
+    // franja 1025–1280px, donde el espacio con .header-actions es justo.
+    white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+
+  a:hover .nav-label,
+  a:focus-visible .nav-label {
+    color: palette.$text-primary;
+  }
+
+  a.is-active .nav-label {
+    color: palette.$text-primary;
+  }
+
+  a.is-active .nav-index {
+    color: palette.$accent-yellow;
+  }
+}
+
+// #endregion
+
+// #region Actions
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+// Base común de las píldoras del header: alto, forma y fondo. El alto va en
+// una custom property para que el botón del lang-selector lo herede.
+.header-pill {
+  --header-pill-height: 2.25rem;
+
+  display: flex;
+  align-items: center;
+  height: var(--header-pill-height);
+  border-radius: 9999px;
+  background: rgba(palette.$surface-pill, 0.8);
+  @include shadows.shadow-xs;
+  @include glass.inner-border(rgba(palette.$green-soft, 0.25));
+  transition:
+    background 0.2s ease,
+    outline-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    background: rgba(palette.$azure-border, 0.45);
+  }
+}
+
+.status-pill {
+  gap: 8px;
+  padding: 0 12px;
+  text-decoration: none;
+  cursor: pointer;
+
+  &.status-pill--unavailable {
+    outline-color: rgba(palette.$text-red, 0.3);
+
+    .status-dot {
+      background: palette.$text-red;
+      box-shadow: 0 0 6px 1px rgba(palette.$text-red, 0.4);
+    }
+
+    .status-text {
+      color: palette.$text-red;
+    }
+  }
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: palette.$accent-green;
+  border-radius: 9999px;
+  box-shadow: 0 0 6px 1px rgba(palette.$accent-green, 0.4);
+}
+
+.status-text {
+  color: palette.$green-soft;
+  font-family: fonts.$mono;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+  white-space: nowrap;
+}
+
+// #endregion
+
+// #region Lang selector integration
+// El padding horizontal lo pone el botón interno: así toda la píldora es clicable.
+.header-lang {
+  &:has(.container-header.active) {
+    background: rgba(palette.$azure-border, 0.6);
+    outline-color: rgba(palette.$green-soft, 0.55);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.05),
+      0 0 10px 1px rgba(palette.$accent-green, 0.25);
+  }
+}
+
+// #endregion
+
+// #region Responsive
+@media screen and (max-width: 1280px) {
+  .header-nav ul {
+    gap: 20px;
+  }
+}
+
+// Franja 1025–1150px: el nav de 5 enlaces deja poco margen frente a la
+// píldora de estado y el lang-selector; se afina el gap antes de ocultarlo.
+@media screen and (max-width: 1150px) {
+  .header-nav ul {
+    gap: 14px;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .header-nav {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .brand-subtitle {
+    display: none;
+  }
+
+  // Barra más baja en vertical: menos padding y marca más pequeña.
+  .header {
+    padding: 6px 16px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-logo {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .brand-logo-inner {
+    font-size: 0.75rem;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+    line-height: 1.25rem;
+  }
+
+  // Target táctil ≥44px
+  .header-pill {
+    --header-pill-height: 2.75rem;
+  }
+
+  .status-pill {
+    display: none;
+  }
+}
+
+// Móvil apaisado: sin barra. Solo quedan flotando el logo (enlace al home) y el
+// selector de idioma; el resto del espacio es para el contenido.
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  .header {
+    padding: 8px 12px;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: none;
+    // La banda no intercepta clics: solo los controles flotantes.
+    pointer-events: none;
+  }
+
+  .brand,
+  .header-pill {
+    pointer-events: auto;
+  }
+
+  .header-nav,
+  .status-pill {
+    display: none;
+  }
+
+  // El texto de la marca se oculta solo visualmente (no display:none): es el
+  // único nombre accesible del enlace al home, el logo NC es aria-hidden.
+  .brand-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+// #endregion

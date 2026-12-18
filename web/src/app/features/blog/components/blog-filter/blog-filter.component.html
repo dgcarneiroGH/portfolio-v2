@@ -1,0 +1,18 @@
+<div
+  class="filter-container"
+  role="group"
+  [attr.aria-label]="'BLOG.FILTER.FILTER_GROUP' | translate"
+>
+  @for (filter of filters; track filter.category) {
+    <button
+      class="filter-pill"
+      [class.active]="isFilterSelected(filter)"
+      type="button"
+      data-testid="filter-pill"
+      [attr.aria-pressed]="isFilterSelected(filter)"
+      (click)="selectFilter(filter)"
+    >
+      <span [innerHTML]="filter.label | translate"></span>
+    </button>
+  }
+</div>

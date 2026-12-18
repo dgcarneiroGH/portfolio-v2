@@ -1,0 +1,184 @@
+@use "src/styles/_palette" as palette;
+@use "src/styles/_fonts" as fonts;
+@use "src/styles/_glass" as glass;
+@use "src/styles/_shadows" as shadows;
+@use "src/styles/_forms" as forms;
+@use "src/styles/_elements" as elements;
+
+:host {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  @include glass.glass-surface(rgba(palette.$surface-card, 0.8));
+  border-radius: 2rem;
+  @include glass.inner-border;
+  @include shadows.shadow-md;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+label,
+.rating-label {
+  font-family: fonts.$body;
+  font-size: 0.875rem;
+  color: palette.$text-primary;
+}
+
+.required-mark {
+  color: palette.$accent-yellow;
+}
+
+.name-email-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.field-group {
+  @include forms.field-group;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  @include forms.input-base;
+}
+
+textarea {
+  min-height: 140px;
+  line-height: 1.5;
+}
+
+.rating-group {
+  border: none;
+  padding: 0;
+  margin: 0;
+
+  .rating-label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    padding: 0;
+  }
+
+  .stars-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+
+    .star-btn {
+      display: flex;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      color: palette.$text-secondary;
+      transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+
+      &.lit {
+        color: palette.$accent-yellow;
+        transform: scale(1.1);
+      }
+
+      &:focus-visible {
+        outline: 2px solid palette.$focus-blue;
+        outline-offset: 2px;
+        border-radius: 0.25rem;
+      }
+    }
+  }
+}
+
+.error-message {
+  @include forms.error-message;
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  font-family: fonts.$body;
+  font-size: 1rem;
+  font-weight: 600;
+  color: palette.$text-primary;
+  background: rgba(palette.$surface-action, 0.8);
+  border-radius: 9999px;
+  @include glass.inner-border;
+  @include shadows.shadow-xs;
+  @include elements.button-interactive;
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.2);
+  }
+}
+
+.btn-spinner {
+  @include forms.spinner;
+}
+
+.form-error {
+  @include forms.form-error;
+}
+
+.success-state {
+  @include forms.success-state;
+}
+
+.success-icon-wrap {
+  @include forms.success-icon;
+}
+
+.success-title {
+  @include forms.success-title;
+}
+
+.success-subtext {
+  font-family: fonts.$body;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: palette.$text-secondary;
+  margin: -0.75rem 0 0;
+
+  .wink-icon {
+    width: 1.1em;
+    height: 1.1em;
+    vertical-align: -0.2em;
+    margin-left: 0.25rem;
+  }
+}
+
+.back-btn {
+  @include elements.button-ghost($padding: 0.625rem 1.5rem);
+  font-family: fonts.$mono;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: palette.$green-soft;
+}
+
+// Target táctil ≥44px sin alterar el layout: el padding crece el área de
+// toque y el margen negativo compensa el espacio visual (auditoría responsive M3)
+@media screen and (max-width: 640px) {
+  .rating-group .stars-row .star-btn {
+    padding: 0.625rem;
+    margin: -0.625rem;
+  }
+}

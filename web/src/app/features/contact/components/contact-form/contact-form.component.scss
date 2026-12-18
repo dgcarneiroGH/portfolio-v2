@@ -1,0 +1,282 @@
+@use "src/styles/_palette" as palette;
+@use "src/styles/_fonts" as fonts;
+@use "src/styles/_glass" as glass;
+@use "src/styles/_shadows" as shadows;
+@use "src/styles/_forms" as forms;
+@use "src/styles/_elements" as elements;
+@use "sass:color";
+
+// Tarjeta de cristal del formulario (diseño contact 2026-10)
+:host {
+  display: block;
+  width: 100%;
+  max-width: 42rem;
+  padding: 2.5rem;
+  @include glass.glass-surface(rgba(palette.$surface-card, 0.75));
+  border-radius: 2rem;
+  @include glass.inner-border;
+  @include shadows.shadow-lg;
+
+  @media (max-height: 950px) {
+    padding: 2rem;
+  }
+
+  @media (min-width: 721px) and (max-height: 730px),
+    (max-width: 720px) and (max-height: 840px) {
+    padding: 1.5rem;
+  }
+
+  @media screen and (max-width: 720px) {
+    padding: 1.5rem;
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  @media (max-height: 950px) {
+    gap: 1rem;
+  }
+
+  @media (min-width: 721px) and (max-height: 730px),
+    (max-width: 720px) and (max-height: 840px) {
+    gap: 0.75rem;
+  }
+}
+
+// Envoltorio de nombre + email: transparente al layout (los campos siguen siendo
+// hijos directos del flex del form) salvo en móvil apaisado, donde pasa a grid.
+.field-row {
+  display: contents;
+}
+
+.field-group {
+  @include forms.field-group;
+}
+
+.field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.field-label,
+.required-mark {
+  font-family: fonts.$mono;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: 0.025rem;
+  text-transform: uppercase;
+
+  @media (min-width: 721px) and (max-height: 730px),
+    (max-width: 720px) and (max-height: 840px) {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
+.field-label {
+  color: palette.$text-primary;
+}
+
+.required-mark {
+  color: palette.$amber-glow;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  @include forms.input-base(
+    $padding: 0.8125rem 1rem 0.875rem,
+    $bg: rgba(palette.$azure-deep, 0.9),
+    $radius: 0,
+    $font-size: 1rem,
+    $line-height: 1.5rem,
+    $shadow: true,
+    $placeholder-alpha: 0.4
+  );
+
+  @media (min-width: 721px) and (max-height: 730px),
+    (max-width: 720px) and (max-height: 840px) {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+textarea {
+  min-height: 9.5rem;
+  line-height: 1.5;
+
+  @media (max-height: 950px) {
+    min-height: 0;
+    height: 7rem;
+  }
+
+  @media (min-width: 721px) and (max-height: 730px),
+    (max-width: 720px) and (max-height: 840px) {
+    height: 5.5rem;
+  }
+
+  @media (min-width: 721px) and (max-height: 560px),
+    (max-width: 720px) and (max-height: 648px) {
+    height: 4.5rem;
+  }
+}
+
+.error-message {
+  @include forms.error-message;
+}
+
+// Pie del formulario: nota de respuesta + botón de envío
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.5rem;
+
+  // Pantallas bajas: sin aire extra
+  @media (max-height: 950px) {
+    padding-top: 0;
+  }
+
+  @media screen and (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.response-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: fonts.$body;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: palette.$text-secondary;
+
+  .status-dot {
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: palette.$accent-green;
+  }
+
+  .response-time {
+    color: palette.$green-soft;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  padding: 0.75rem 2.5rem;
+  font-family: fonts.$heading;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.025rem;
+  color: palette.$amber-ink;
+  background: palette.$amber-glow;
+  border-radius: 9999px;
+  @include shadows.shadow-card;
+  @include elements.button-interactive($hover-scale: 1.02);
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover:not(:disabled) {
+    background: color.adjust(palette.$amber-glow, $lightness: 5%);
+    box-shadow: 0 4px 20px rgba(palette.$amber-glow, 0.35);
+  }
+
+  .btn-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+
+.btn-spinner {
+  @include forms.spinner(palette.$amber-ink);
+}
+
+.form-error {
+  @include forms.form-error;
+}
+
+.success-state {
+  @include forms.success-state;
+}
+
+.success-icon-wrap {
+  @include forms.success-icon;
+}
+
+.success-title {
+  @include forms.success-title;
+}
+
+// Móvil apaisado: el formulario debe caber en la pantalla. Nombre y email en la
+// misma fila, campos y paddings compactos, pie en una sola fila.
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  :host {
+    padding: 0.75rem 1rem;
+    border-radius: 1.25rem;
+  }
+
+  form {
+    gap: 0.5rem;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  .field-label,
+  .required-mark {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  textarea {
+    height: 3.5rem;
+  }
+
+  .form-footer {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .response-note {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .submit-btn {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.875rem;
+  }
+}

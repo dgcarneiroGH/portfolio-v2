@@ -1,0 +1,70 @@
+<article
+  class="post-card"
+  [ngClass]="[themeClass, featured ? 'post-card--featured' : '']"
+>
+  <div class="post-card__media">
+    @if (bgUrl) {
+      <img class="post-card__image" [src]="bgUrl" alt="" />
+    }
+    <div class="post-card__media-overlay"></div>
+  </div>
+
+  <div class="post-card__content">
+    <header class="post-card__header">
+      <div class="post-card__meta">
+        @if (categoryLabel) {
+          @if (featured) {
+            <span class="post-card__badge">
+              <span
+                class="post-card__badge-text"
+                [innerHTML]="categoryLabel | translate"
+              ></span>
+            </span>
+          } @else {
+            <span class="post-card__category">
+              <span class="post-card__category-dot" aria-hidden="true"></span>
+              <span
+                class="post-card__category-text"
+                [innerHTML]="categoryLabel | translate"
+              ></span>
+            </span>
+          }
+        }
+        <p class="post-card__date">
+          {{ date | date: "longDate" : "" : currentLocale }}
+        </p>
+      </div>
+
+      <h2 class="post-card__title">{{ title }}</h2>
+      <p class="post-card__excerpt">{{ excerpt }}</p>
+    </header>
+
+    <footer class="post-card__footer">
+      <a
+        class="post-card__cta"
+        [routerLink]="['/blog', slug]"
+        [attr.aria-label]="'BLOG.FULL_POST_ARIA' | translate"
+      >
+        <span class="post-card__cta-text">{{
+          "BLOG.FULL_POST" | translate
+        }}</span>
+        <svg
+          class="post-card__cta-arrow"
+          aria-hidden="true"
+          viewBox="0 0 14 14"
+          width="14"
+          height="14"
+          fill="none"
+        >
+          <path
+            d="M1 7h11M7.5 2.5 12 7l-4.5 4.5"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </footer>
+  </div>
+</article>

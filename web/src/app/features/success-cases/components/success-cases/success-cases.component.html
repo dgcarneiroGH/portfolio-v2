@@ -1,0 +1,57 @@
+<section class="success-cases" aria-labelledby="success-cases-title">
+  <h2 class="success-cases-title" id="success-cases-title"><app-highlight-text [text]="'SUCCESS_CASES.TITLE' | translate" /></h2>
+
+  <div
+    class="carousel"
+    role="group"
+    aria-roledescription="carousel"
+    aria-labelledby="success-cases-title"
+    (keydown.arrowleft)="prev()"
+    (keydown.arrowright)="next()"
+  >
+    <div class="carousel-main">
+      <button
+        class="carousel-arrow"
+        type="button"
+        (click)="prev()"
+        [attr.aria-label]="'SUCCESS_CASES.PREV_CASE' | translate"
+      >
+        ‹
+      </button>
+
+      <div
+        class="carousel-viewport"
+        (pointerdown)="onPointerDown($event)"
+        (pointerup)="onPointerUp($event)"
+        (pointercancel)="onPointerCancel()"
+      >
+        <div class="carousel-track" [style.transform]="trackTransform()">
+          @for (successCase of cases(); track successCase.name; let i = $index) {
+            <app-success-case
+              class="carousel-slide"
+              [successCase]="successCase"
+              [index]="i"
+              [total]="cases().length"
+              [active]="activeIndex() === i"
+            ></app-success-case>
+          }
+        </div>
+      </div>
+
+      <button
+        class="carousel-arrow"
+        type="button"
+        (click)="next()"
+        [attr.aria-label]="'SUCCESS_CASES.NEXT_CASE' | translate"
+      >
+        ›
+      </button>
+    </div>
+
+    <!-- Región viva: anuncia el caso activo a lectores de pantalla al navegar. -->
+    <p class="sr-only" aria-live="polite">
+      {{ 'SUCCESS_CASES.SLIDE_LABEL'
+        | translate: { current: activeIndex() + 1, total: cases().length, name: activeCase().name } }}
+    </p>
+  </div>
+</section>
