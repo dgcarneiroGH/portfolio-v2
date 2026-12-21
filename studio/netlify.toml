@@ -1,0 +1,17 @@
+# Monorepo: este archivo vive en studio/. En Netlify, "Base directory" = studio.
+# Rutas (publish) relativas a studio/.
+[build]
+  base = "studio"
+  # Solo reconstruye si cambia algo dentro de studio/ (los cambios en web/ no disparan deploy).
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Sanity Studio es una SPA: cualquier ruta (/structure/..., /vision) sirve index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
