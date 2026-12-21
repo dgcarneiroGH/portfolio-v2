@@ -1,4 +1,8 @@
-import { Component, provideZonelessChangeDetection } from '@angular/core';
+import {
+  Component,
+  provideZonelessChangeDetection,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { TechPillComponent } from './tech-pill.component';
@@ -9,6 +13,7 @@ import { TechPillComponent } from './tech-pill.component';
       <li app-tech-pill [label]="label"></li>
     </ul>
   `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TechPillComponent]
 })
 class TestHostComponent {

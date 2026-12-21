@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { SKILLS } from '../../constants/skills.constants';
 import { Skill } from '../../interfaces/skill.interface';
@@ -8,6 +8,7 @@ import { Skill } from '../../interfaces/skill.interface';
   standalone: true,
   templateUrl: './skills.component.html',
   styleUrls: ['./skills.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TranslateModule]
 })
 export class SkillsComponent {

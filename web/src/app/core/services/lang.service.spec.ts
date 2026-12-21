@@ -125,5 +125,11 @@ describe('LangService', () => {
       const service = setup(undefined, 'es');
       expect(service.currentLanguage()).toBe('es-ES');
     });
+
+    it('should map a Galician browser lang to gl-ES when no saved lang', () => {
+      const service = setup(undefined, 'gl');
+      expect(service.currentLanguage()).toBe('gl-ES');
+      expect(service.isGalician()).toBeTrue();
+    });
   });
 });

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ClickOutsideDirective } from './click-outside.directive';
@@ -12,6 +12,7 @@ import { ClickOutsideDirective } from './click-outside.directive';
       <button class="outside-button">Outside Button</button>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ClickOutsideDirective]
 })
 class TestHostComponent {

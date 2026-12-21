@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -6,6 +6,7 @@ import { TranslateModule } from '@ngx-translate/core';
   selector: 'app-not-found-404',
   imports: [RouterLink, TranslateModule],
   templateUrl: './not-found-404.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './not-found-404.component.scss'
 })
 export class NotFound404Component {}

@@ -14,6 +14,9 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  // Las tarjetas fuera de pantalla no se pintan hasta acercarse al viewport
+  content-visibility: auto;
+  contain-intrinsic-size: auto 20rem;
 
   border-radius: 2rem;
   @include glass.glass-surface(rgba(palette.$surface-card, 0.6));

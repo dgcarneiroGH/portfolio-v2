@@ -1,5 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, inject, signal, computed, viewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  inject,
+  signal,
+  computed,
+  viewChild,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { LANGUAGES } from '../../constants/lang.constants';
 import { LangService } from '../../services/lang.service';
@@ -10,6 +18,7 @@ import { ClickOutsideDirective } from '../../../shared/directives/click-outside.
   standalone: true,
   imports: [CommonModule, TranslateModule, ClickOutsideDirective],
   templateUrl: './lang-selector.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './lang-selector.component.scss'
 })
 export class LangSelectorComponent {
@@ -26,7 +35,8 @@ export class LangSelectorComponent {
   );
 
   private _optionsList = viewChild<ElementRef<HTMLUListElement>>('langOptions');
-  private _triggerButton = viewChild<ElementRef<HTMLButtonElement>>('triggerBtn');
+  private _triggerButton =
+    viewChild<ElementRef<HTMLButtonElement>>('triggerBtn');
 
   toggleOptions(): void {
     this.showOptions.set(!this.showOptions());
@@ -70,17 +80,32 @@ export class LangSelectorComponent {
         }
         break;
       case 'Home':
-        if (this.showOptions()) { event.preventDefault(); this._focusOption(0); }
+        if (this.showOptions()) {
+          event.preventDefault();
+          this._focusOption(0);
+        }
         break;
       case 'End':
-        if (this.showOptions()) { event.preventDefault(); this._focusOption(this.filteredLanguages().length - 1); }
+        if (this.showOptions()) {
+          event.preventDefault();
+          this._focusOption(this.filteredLanguages().length - 1);
+        }
         break;
       default: {
         // TypeAhead: jump to first option whose label starts with the typed character.
-        if (this.showOptions() && event.key.length === 1 && /\S/.test(event.key)) {
+        if (
+          this.showOptions() &&
+          event.key.length === 1 &&
+          /\S/.test(event.key)
+        ) {
           const ch = event.key.toLowerCase();
-          const idx = this.filteredLanguages().findIndex(l => l.label.toLowerCase().startsWith(ch));
-          if (idx >= 0) { event.preventDefault(); this._focusOption(idx); }
+          const idx = this.filteredLanguages().findIndex((l) =>
+            l.label.toLowerCase().startsWith(ch)
+          );
+          if (idx >= 0) {
+            event.preventDefault();
+            this._focusOption(idx);
+          }
         }
       }
     }
@@ -125,7 +150,10 @@ export class LangSelectorComponent {
   }
 
   private _focusOption(index: number): void {
-    const options = this._optionsList()?.nativeElement.querySelectorAll<HTMLLIElement>('li.lang');
+    const options =
+      this._optionsList()?.nativeElement.querySelectorAll<HTMLLIElement>(
+        'li.lang'
+      );
     options?.[index]?.focus();
   }
 }

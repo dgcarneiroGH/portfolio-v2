@@ -1,4 +1,5 @@
 export const LANGUAGES = [
   { id: 'es-ES', label: 'ESP', flag: 'es' },
-  { id: 'en-US', label: 'ENG', flag: 'us' }
+  { id: 'en-US', label: 'ENG', flag: 'us' },
+  { id: 'gl-ES', label: 'GAL', flag: 'gl' }
 ];

@@ -14,7 +14,7 @@ export class LangService {
   currentLanguage = this._currentLanguage.asReadonly();
 
   private defaultLang = 'es-ES';
-  private availableLanguages = ['en-US', 'es-ES'];
+  private availableLanguages = ['en-US', 'es-ES', 'gl-ES'];
 
   constructor() {
     this._translate.addLangs(this.availableLanguages);
@@ -29,7 +29,9 @@ export class LangService {
       langToUse = savedLang;
     } else if (browserLang) {
       const normalizedBrowserLang = browserLang.toLowerCase();
-      langToUse = normalizedBrowserLang.startsWith('es') ? 'es-ES' : 'en-US';
+      if (normalizedBrowserLang.startsWith('es')) langToUse = 'es-ES';
+      else if (normalizedBrowserLang.startsWith('gl')) langToUse = 'gl-ES';
+      else langToUse = 'en-US';
     }
 
     this.setLanguage(langToUse);
@@ -54,6 +56,10 @@ export class LangService {
 
   isSpanish(): boolean {
     return this._currentLanguage() === 'es-ES';
+  }
+
+  isGalician(): boolean {
+    return this._currentLanguage() === 'gl-ES';
   }
 
   isEnglish(): boolean {

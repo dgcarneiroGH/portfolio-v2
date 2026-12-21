@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
@@ -25,18 +25,31 @@ function snap(routeConfig: object): ActivatedRouteSnapshot {
   return { routeConfig } as unknown as ActivatedRouteSnapshot;
 }
 
-@Component({ selector: 'app-dummy-a', template: '' })
+@Component({
+  selector: 'app-dummy-a',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ''
+})
 class DummyA {}
 
-@Component({ selector: 'app-dummy-b', template: '' })
+@Component({
+  selector: 'app-dummy-b',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ''
+})
 class DummyB {}
 
-@Component({ selector: 'app-dummy-blog', template: '' })
+@Component({
+  selector: 'app-dummy-blog',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ''
+})
 class DummyBlog {}
 
 @Component({
   selector: 'app-test-host',
   imports: [RouterOutlet],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<router-outlet />'
 })
 class HostComponent {}
@@ -56,12 +69,18 @@ describe('OnePagerReuseStrategy', () => {
     });
 
     it('reutiliza la instancia cuando ambas rutas son one-pager (configs distintas)', () => {
-      expect(strategy.shouldReuseRoute(snap(onePagerConfigA), snap(onePagerConfigB))).toBeTrue();
+      expect(
+        strategy.shouldReuseRoute(snap(onePagerConfigA), snap(onePagerConfigB))
+      ).toBeTrue();
     });
 
     it('NO reutiliza cuando una de las dos rutas no es one-pager (blog ↔ secciones)', () => {
-      expect(strategy.shouldReuseRoute(snap(otherConfig), snap(onePagerConfigA))).toBeFalse();
-      expect(strategy.shouldReuseRoute(snap(onePagerConfigA), snap(otherConfig))).toBeFalse();
+      expect(
+        strategy.shouldReuseRoute(snap(otherConfig), snap(onePagerConfigA))
+      ).toBeFalse();
+      expect(
+        strategy.shouldReuseRoute(snap(onePagerConfigA), snap(otherConfig))
+      ).toBeFalse();
     });
 
     it('mantiene el comportamiento base cuando la configuración de ruta coincide', () => {

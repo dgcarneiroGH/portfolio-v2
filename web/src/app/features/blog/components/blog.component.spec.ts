@@ -236,12 +236,21 @@ describe('BlogComponent', () => {
       '<p>Angular is great</p>'
     );
 
-    component.processedArticles();
+    component['_currentSlug'].set('post-1');
+    component.selectedPost();
 
     expect(sanitizer.bypassSecurityTrustHtml).toHaveBeenCalled();
     const lastCallArg = sanitizer.bypassSecurityTrustHtml.calls.mostRecent()
       .args[0] as string;
     expect(lastCallArg).toContain('<span lang="en">Angular</span>');
+  });
+
+  it('should not convert post bodies when only listing articles', () => {
+    mockSanityService.portableTextToHtml.calls.reset();
+
+    component.processedArticles();
+
+    expect(mockSanityService.portableTextToHtml).not.toHaveBeenCalled();
   });
 
   describe('#template rendering', () => {

@@ -1,0 +1,544 @@
+{
+  "COMMON": {
+    "NAV_BLOG": "Ir ao blog",
+    "NAV_PORTFOLIO": "Ir ao portfolio",
+    "BLOG_BTN": "BLOG",
+    "PORTFOLIO_BTN": "PORTFOLIO",
+    "NAV_HOME": "Ir ao inicio",
+    "EXPAND_MENU": "Expandir menú de idiomas",
+    "COLLAPSE_MENU": "Contraer menú de idiomas",
+    "LANGUAGE_SELECTOR": "Selector de idioma",
+    "LOADING": "Cargando...",
+    "SOCIAL_NAV": "Redes sociais e contacto",
+    "DOCK_OPEN": "Expandir panel de redes sociais",
+    "DOCK_CLOSE": "Contraer panel de redes sociais",
+    "AVAILABLE_LANGUAGES": "Idiomas dispoñibles",
+    "SKIP_TO_MAIN": "Saltar ao contido principal",
+    "SKIP_TO_BLOG": "Saltar ao blog",
+    "SKIP_TO_PORTFOLIO": "Saltar ao portfolio",
+    "SKIP_TO_NAV": "Saltar á navegación",
+    "YEAR": "ano",
+    "YEARS": "anos"
+  },
+  "FORM": {
+    "EMAIL_ARIA": "O teu correo electrónico",
+    "EMAIL_ERROR": "Formato de correo non válido.",
+    "EMAIL_PLACEHOLDER": "ti@email.com",
+    "EMAIL_REQUIRED_ERROR": "Requirido e válido",
+    "FORM_ERROR": "Erro ao enviar a mensaxe. Inténtao de novo máis tarde.",
+    "FORM_SUCCESS": "Mensaxe enviada con éxito!",
+    "MESSAGE_ARIA": "Mensaxe",
+    "MESSAGE_ERROR": "A mensaxe é obrigatoria (mínimo 10 caracteres).",
+    "MESSAGE_PLACEHOLDER": "Fálame do teu proxecto...",
+    "NAME_ERROR": "O nome é obrigatorio (mínimo 3 caracteres).",
+    "NAME_PLACEHOLDER": "O teu nome",
+    "REQUIRED_ERROR": "Requirido",
+    "REVIEW_MESSAGE_PLACEHOLDER": "Escribe a túa recensión...",
+    "SUBMIT_BUTTON": "Enviar",
+    "SUBMIT_LOADING": "Enviando..."
+  },
+  "HEADER": {
+    "STATUS_AVAILABLE": "Dispoñible",
+    "STATUS_UNAVAILABLE": "Non dispoñible",
+    "STATUS_LINK_ARIA": "Ir á sección de contacto",
+    "NAV_ARIA": "Navegación principal",
+    "NAV_ANGULAR": "Angular",
+    "NAV_N8N": "N8N",
+    "NAV_TUTORING": "Titorías",
+    "NAV_ABOUT": "Sobre min",
+    "NAV_CONTACT": "Contacto",
+    "BRAND_SUBTITLE": "FRONT-END | DESENVOLVEDOR N8N E PROFESOR"
+  },
+  "HOME": {
+    "HELLO": "Ola, son Nomacoda",
+    "DESCRIPTION": "Apaixonado do <br>desenvolvemento Front-end <br>e o deseño web.",
+    "NOMACODA_LOGO": "Nomacoda - Logo do portfolio",
+    "TITLE": "Canso de perder tempo en tarefas repetitivas? **Solucións Angular e N8N**",
+    "SUBTITLE": "que che devolven horas á semana.",
+    "PARAGRAPH": "Desenvolvemento web con <strong><span lang=\"en\">Angular</span></strong> e automatizacións con <strong><span lang=\"en\">N8N</span></strong> para músicos e autónomos que queren centrarse no que realmente importa.",
+    "SKILLS_LABEL": "Habilidades",
+    "SKILLS": {
+      "ANGULAR": "Angular",
+      "N8N": "<span lang=\"en\">N8N Automations</span>",
+      "TYPESCRIPT": "<span lang=\"en\">TypeScript</span>",
+      "NODE": "<span lang=\"en\">Node / APIs</span>",
+      "DAW": "Titoría DAW / DAM"
+    },
+    "CTA_CONTACT": "Iniciar conversa",
+    "CODE_WINDOW_ARIA": "Fragmento de configuración TypeScript do perfil de Nomacoda: desenvolvedor front-end Angular, automatizacións n8n e titorías DAW/DAM",
+    "CODE_HINT_STACK": "Angular 22 · Sanity · Supabase · Hugo",
+    "CODE_HINT_AUTOMATION": "n8n: workflows que aforran horas cada semana",
+    "CODE_HINT_TUTORING": "Titorías para aprobar o fin de ciclo DAW/DAM",
+    "CODE_HINT_STATUS": "Dispoñible para proxectos e mentoría",
+    "CHARACTER_ALT": "Personaxe de Nomacoda afinando un baixo"
+  },
+  "RADAR": {
+    "TITLE": "**Onde** gañas ti.",
+    "SUBTITLE": "Radar de diferenciación fronte ao que contratarías se eu non existise.",
+    "LEGEND_MINE": "Eu",
+    "LEGEND_RIVAL": "Consultora grande",
+    "FOOTNOTE": "* Valores de referencia sobre proxectos reais de migración e automatización vs. consultoría corporativa estándar.",
+    "CHART_ARIA": "Radar de diferenciación: os meus valores fronte aos dunha consultora grande en seis dimensións.",
+    "AXES": {
+      "SPECIALIZATION": "Especialización",
+      "SPEED": "Axilidade",
+      "RESULTS": "Resultados",
+      "ACCESS": "Trato directo",
+      "PRICE": "Investimento",
+      "GUIDANCE": "Seguimento"
+    },
+    "BULLETS": {
+      "SPECIALIZATION_DESC": "Eles asígnanche un júnior. Eu poñome ao fronte con +5 anos de experiencia.",
+      "SPEED_DESC": "Eles agéndanche para a semana seguinte. Eu respóndoche en horas.",
+      "RESULTS_DESC": "Eles véndenche fume en powerpoint. Eu entrégoche código e resultados.",
+      "ACCESS_DESC": "Con eles falas con xestores de contas e intermediarios. Comigo, falas directamente con quen fai o traballo.",
+      "PRICE_DESC": "Cunha axencia pagas as oficinas e os soldos de varias capas. Comigo pagas única e exclusivamente as miñas horas de traballo.",
+      "GUIDANCE_DESC": "Eles envíanche un PDF automático ao rematar. Eu reviso contigo os avances cada semana."
+    }
+  },
+  "SERVICES": {
+    "TITLE": "**Que fago,** en tres frases.",
+    "PARAGRAPH_1": "Migro webs a Angular con Sanity, automatizo con n8n as tarefas repetitivas que che rouban a mañá e axudo a alumnos de DAW/DAM a chegar vivos á entrega da súa FCT.",
+    "PARAGRAPH_2": "Traballo só. Falas sempre comigo, analizo o teu caso e dígoche que farei e canto che custará. Se non me necesitas, tamén cho digo.",
+    "PARAGRAPH_3": "Escolle o servizo que mellor se axuste ás túas necesidades.",
+    "CARDS": {
+      "ANGULAR_SANITY": {
+        "TITLE": "Migracións a Angular + Sanity",
+        "DESCRIPTION": "Aforra custos e mellora a túa web migrándoa a Angular e Sanity.io.",
+        "BULLET_1": "Migro a túa web actual sen perder contido nin SEO",
+        "BULLET_2": "Contido editable desde Sanity, sen tocar código",
+        "BULLET_3": "Front-end Angular 22 rápido, con documentación e sen caixas negras",
+        "STAT_LABEL": "Webs entregadas"
+      },
+      "N8N_FLOWS": {
+        "TITLE": "Fluxos automáticos con n8n",
+        "DESCRIPTION": "Automatiza as túas tarefas repetitivas para gastar o teu tempo no que ti queres.",
+        "BULLET_1": "Backups, sincronizacións e webhooks á medida",
+        "BULLET_2": "Fluxos documentados, nada de maxia opaca",
+        "BULLET_3": "Menos horas repetindo, máis para dar vida ás túas ideas.",
+        "STAT_LABEL": "Horas aforradas a clientes"
+      },
+      "TUTORING": {
+        "TITLE": "Titorías para ciclos de programación",
+        "DESCRIPTION": "Entrega a mellor versión do teu PFC e aprende polo camiño.",
+        "BULLET_1": "Arquitectura e código, non só que compile",
+        "BULLET_2": "Sesións 1 a 1, o teu ritmo, o teu nivel",
+        "BULLET_3": "Revisión final antes da entrega",
+        "STAT_LABEL": "Aprobados"
+      }
+    },
+    "CTA": "Cóntame máis"
+  },
+  "ABOUT": {
+    "TITLE": "Sobre **min**",
+    "PARAGRAPH_INTRO": "Chámome **Diego**.\n\nEntre outras moitas cousas, adícome a programar páxinas web desde o ano 2020.\n\nDesde que estudaba programación, o que máis me motivaba era crear algo bonito, non só funcional. Cando acababa un traballo e funcionaba sen erros, quedaba unhas horas máis ata que estivese visualmente ao meu gusto. Isto mesmo mantéñoo ata hoxe. Máis aínda agora, coa aparición da intelixencia artificial: facer unha web que funcione é sinxelo, e mesmo facela sen erros. Pero a min, coma na miña etapa de estudante, gústame quedar un rato máis ata que o resultado non só funcione, senón que sexa bonito, rápido e calquera persoa poida facer uso del.\n\nAtá aquí a miña parte laboral, pero quen realmente me coñece sabe que son moito máis que o traballo. Detrás de cada pantalla, de cada web, hai alguén que **busca** que o que fai sirva para algo. Por iso comecei a miña carreira como freelance, para atopar **algo máis que o beneficio económico** no que fago. Aínda non sei que é ese algo máis, pero non teño dúbida de que estou no camiño axeitado.",
+    "PARAGRAPH_SOCIAL_IMPACT": "Como digo, gústame sentir que o que fago ten unha función máis aló do diñeiro. Dar o meu gran de area para mellorar un pouquiño o mundo. Pensar que o meu código pode estar detrás dunha **boa causa** é o que me fai erguerme motivado cada día.",
+    "PARAGRAPH_HOBBY_LESSONS": "Xa o contei, pero repítome. Non só son programador. Tamén me gusta escalar: vou varias veces á semana ao rocódromo e, se o tempo acompaña, os meus amigos e mais eu imos á montaña. Sexa onde sexa, a escalada conéctame coa natureza, o cal é algo súper necesario para persoas coa miña profesión, que pasamos horas e horas pegados a unha pantalla.\n\nEscalar ensinoume que os grandes retos se resolven paso a paso, con paciencia, buscando as gretas correctas e posicionando todo o meu corpo. En definitiva, concentrarse en cada paso, non na meta en si.\n\nAlgo que me acompañou toda a vida é a música. Son o orgulloso baixista e cantante dun grupo de folk-rock co que tentamos devolver á vida letras de coplas da miña terra (Galicia), dándolles o noso propio estilo.\n\nCompoñer música ensíname a deixarme guiar polas sensacións, pararme, separarme un momento da tarefa que estou facendo e observarme por dentro para decidir cal é o camiño correcto a seguir. Enfocado nunha tarefa, con visión de túnel, non es quen de ver o que hai arredor.",
+    "PARAGRAPH_CLIENT_PARTNER": "Se chegaches ata aquí, xa serás consciente de que non me interesa ser só o informático, o que che montou a web e despois, adeus e boas tardes. Quero que falemos, que entendamos o problema en profundidade e que cheguemos xuntos á mellor solución. Quero ser o que che di as cousas claras, non o que fala con tecnicismos para parecer máis profesional mentres ti te quedas pensando que é moi listo porque non entendeches nada. Quero ser de quen te lembres non só cando te felicite pola web, senón tamén cando teñas algún problema.\n\n**A confianza non se pide, constrúese** como se escala: pasiño a pasiño, con pequenos detalles. Ese é **o meu compromiso contigo**.",
+    "PARAGRAPH_OFFLINE_CLOSING": "Cando apago o ordenador, busco silencio, tranquilidade. Unha montaña, unha paisaxe, un libro esquecido, unha nova canción que escoitar, unha nova receita que inventar.\n\nA creatividade é parte primordial de quen son. Eses momentos lembran o porqué do que fago.",
+    "PHOTO_ALT_PROFESSIONAL": "Retrato de Diego mostrando o seu lado profesional",
+    "PHOTO_ALT_REFLECTION": "Diego en ambiente casual reflexionando sobre proxectos tecnolóxicos",
+    "PHOTO_ALT_MUSIC": "Diego gozando da música e enfocándose nos detalles",
+    "PHOTO_ALT_COLLABORATION": "Diego nun ambiente colaborativo construíndo confianza"
+  },
+  "EXPERIENCE": {
+    "ACTUAL_JOB": "2026 - Actualidade",
+    "CALL_CENTER_AGENT": "Teleoperador",
+    "DESCRIPTION_BOSCH": "Axente de vendas para a empresa de telefonía móbil Orange, a través da subcontrata Bosch.",
+    "DESCRIPTION_CLARCAT": "Proxectos para empresas externas como Arcelor Mittal e La Liga como programador <span lang=\"en\">fullstack</span>.",
+    "DESCRIPTION_LIONBRIDGE": "Adestramento de modelos de IA para Google, centrado en mellorar a comprensión de contidos publicitarios de empresas anunciantes.",
+    "DESCRIPTION_MARINE": "Traballador nos diferentes postos da cadea de produción e almacén para a empresa puntera en tecnoloxía mariña.",
+    "DESCRIPTION_NOMACODA": "Mantementos, xestión de proxectos con <span lang=\"en\">Notion</span> e <span lang=\"en\">N8N</span> e creación de proxectos tanto propios como colaboracións <span lang=\"en\">B2B</span> e <span lang=\"en\">B2C</span>.",
+    "DESCRIPTION_POSSIBLE": "Programador <span lang=\"en\">fullstack</span> en multitude de proxectos internos e externos para empresas como LetsHealth, Esmerarte e NTTData.",
+    "DESCRIPTION_SOLITIUM": "Técnico informático para empresa multinacional que traballa tanto en soporte informático para empresas como venda e mantemento de impresoras.",
+    "EXPERIENCE": "Experiencia laboral",
+    "FACTORY_WORKER": "Peón",
+    "FREELANCE_DEVELOPER": "Desenvolvedor freelance",
+    "FULLSTACK_DEVELOPER": "Desenvolvedor <span lang=\"en\">fullstack</span>",
+    "INTERNET_ADS_ASESSOR": "Internet Ads Asessor",
+    "TI_TECHNICIAN": "Técnico de TI"
+  },
+  "SUCCESS_CASES": {
+    "ALT_BABE": "Interface do sistema de xestión de rutas BABE",
+    "ALT_DATALAIA": "Dashboard de análise de datos DataLaia",
+    "ALT_DISCAMINO": "Plataforma de xestión de rutas Discamino",
+    "ALT_HERMES": "Sistema de loxística ferroviaria ArcelorMittal",
+    "ALT_LALIGA": "Dashboard CRM comercial de La Liga",
+    "ALT_PORTAL_CONVOCATORIAS": "Biblioteca de subvencións Portal de Convocatorias",
+    "DETAIL_TECH": "Tecnoloxías",
+    "DETAIL_YEAR": "Ano",
+    "NEXT_CASE": "Caso seguinte",
+    "PREV_CASE": "Caso anterior",
+    "SLIDE_LABEL": "Diapositiva {{current}} de {{total}}: {{name}}",
+    "PROBLEM_BABE": "Xestionar e planificar rutas por estrada de vehículos de grandes dimensións, buscando a forma máis rápida e que menos combustible consumise.",
+    "PROBLEM_DATALAIA": "Manexar grandes volumes de datos sen unha forma visual nin interactiva de exploralos e visualizalos.",
+    "PROBLEM_DISCAMINO": "Xestionar rutas de adestramento, asociar persoas con problemas de mobilidade cos seus específicos vehículos adaptados e un piloto dispoñible e preparado. O volume de rutas que facían xa non era xestionable a través dunha libreta.",
+    "PROBLEM_HERMES": "ArcelorMittal necesitaba unha forma de poder supervisar e planificar o transporte ferroviario, por estrada e marítimo de materiais que fai a empresa ao longo de todo o país. Antes, existían varias aplicacións distintas que non tiñan ningún tipo de comunicación entre elas e estaban totalmente obsoletas.",
+    "PROBLEM_LABEL": "O problema",
+    "PROBLEM_LALIGA": "LALIGA non dispoñía dunha ferramenta centralizada para xestionar os datos comerciais dos bares subscritos nin para coñecer o estado real dos paquetes de fútbol contratados.",
+    "PROBLEM_PORTAL_CONVOCATORIAS": "As axudas e convocatorias públicas en España están dispersas entre decenas de boletíns e portais oficiais, atopar as pertinentes esixe horas de busca e revisión manual.",
+    "SOLUTION_BABE": "Sistema de xestión de rutas por estrada integrado coa <span lang=\"en\">API</span> de <span lang=\"en\">HERE</span>. Permite calcular traxectos optimizados tendo en conta parámetros como peso e dimensións do vehículo.",
+    "SOLUTION_DATALAIA": "Plataforma de análise de datos que permite visualizar grandes volumes de información mediante gráficas interactivas e <span lang=\"en\">dashboards</span> personalizables.",
+    "SOLUTION_DISCAMINO": "Plataforma que xestiona calendarios, rutas e a asignación de condutores e vehículos para as etapas e adestramentos do Camiño de Santiago.",
+    "SOLUTION_HERMES": "Aplicacións internas de xestión loxística ferroviaria, por estrada e por mar con funcionalidades avanzadas de control de flotas e comunicación entre elas e a web externa a través de colas de <span lang=\"en\">RabbitMQ</span>.",
+    "SOLUTION_LABEL": "A solución",
+    "SOLUTION_LALIGA": "<span lang=\"en\">CRM</span> e portal web para a xestión de datos comerciais e análise do estado actual do paquete de fútbol contratado de negocios subscritos. Inclúe visualización dinámica de métricas clave e segmentación de clientes.",
+    "SOLUTION_PORTAL_CONVOCATORIAS": "Aplicación web que funciona como biblioteca de axudas e convocatorias españolas xerada de forma automática.",
+    "TITLE": "Casos de **éxito**",
+    "VIEW_PROJECT": "Ver proxecto {{name}}"
+  },
+  "CONTACT": {
+    "TITLE": "Contacto",
+    "GO_TO_REVIEWS": "Ir a recensións",
+    "DESCRIPTION": "Tes un proxecto, un reto con Angular ou N8N, ou necesitas mentoría técnica? Cóntame que necesitas e convertémolo nunha solución con sentido.",
+    "FORM_NAME": "Nome",
+    "FORM_EMAIL": "Correo electrónico",
+    "FORM_MESSAGE": "Mensaxe",
+    "NAME_PLACEHOLDER": "O teu nome ou empresa",
+    "MESSAGE_PLACEHOLDER": "Escribe aquí a túa mensaxe ou consulta...",
+    "SUBMIT_BUTTON": "Enviar mensaxe",
+    "RESPONSE_INTRO": "Resposta garantida en",
+    "RESPONSE_TIME": "< 24h laborables",
+    "FORM_SUCCESS": "Mensaxe enviada con éxito!",
+    "FORM_ERROR": "Erro ao enviar a mensaxe. Inténtao de novo máis tarde."
+  },
+  "SIDEBAR": {
+    "CV_URL": "https://drive.google.com/file/d/1RItPA28zTioQgQSme0w5qmVJ-dNBcWMp/view?usp=sharing"
+  },
+  "BLOG": {
+    "BACK_TO_BLOG_ARIA": "Volver á lista de artigos do blog",
+    "BACK_TO_BLOG": "Volver á lista do blog",
+    "ARTICLE": {
+      "BACK": "Volver ao blog",
+      "USEFUL": "RESULTOUME ÚTIL",
+      "SHARE": "Compartir:",
+      "SHARE_LINKEDIN_ARIA": "Compartir en LinkedIn",
+      "PREV": "Artigo anterior",
+      "NEXT": "Seguinte artigo",
+      "PUBLISHED_ON": "Publicado: {{date}}",
+      "AUTHOR_NAME": "Nomacoda // Diego",
+      "AUTHOR_ROLE": "DEV.LEAD & ARCHITECT",
+      "AUTHOR_BIO": "Desenvolvedor Frontend & Automatizacións con propósito social. Explorando intersecións entre código de alta montaña, deseño sereno e impacto biosanitario.",
+      "AUTHOR_CTA": "Conectar & Colaborar",
+      "AUTHOR_PHOTO_ALT": "Foto de Diego (Nomacoda)",
+      "NAV_ARIA": "Navegación entre artigos"
+    },
+    "CLEAR_ERROR": "Pechar erro",
+    "ERROR": "Erro ao cargar os artigos",
+    "FULL_POST_ARIA": "Ler o artigo completo",
+    "FULL_POST": "Artigo completo",
+    "LOADING": "Cargando artigos...",
+    "NO_POSTS": "Non hai artigos dispoñibles",
+    "RETRY": "Reintentar",
+    "TITLE": "Blog",
+    "SUBTITLE": "Pensamentos de altura, automatización con <span lang=\"en\">n8n</span>, intelixencia artificial e código con impacto social directo.",
+    "FILTER": {
+      "FILTER_GROUP": "Filtrar artigos por categoría",
+      "ALL": "Todos",
+      "CODER4CHANGE": "Coders4Change",
+      "MINDFUL_CODE": "Mindful Code",
+      "N8N_WORKFLOW": "Fluxos de <span lang=\"en\">N8N</span>",
+      "NEW": "Novas"
+    }
+  },
+  "REVIEWS": {
+    "FORM_SUCCESS": "Grazas pola túa recensión!",
+    "FORM_SUCCESS_SUBTEXT": "Un comité de expertos revisará a recensión antes de publicala",
+    "GO_BACK": "Volver",
+    "TITLE": "Xa me coñeces?",
+    "SUBTITLE": "Déixame unha recensión, encantaríame saber a túa opinión!",
+    "RATING_LABEL": "Valoración",
+    "STAR_ARIA": "{{count}} estrelas",
+    "RATING_ARIA": "Valoración: {{count}} de 5 estrelas",
+    "LEAVE_REVIEW": "Deixar recensión",
+    "BACK_TO_REVIEWS": "Volver ás recensións",
+    "SECTION_TITLE": "Recensións",
+    "READ_MORE": "Ler recensión completa",
+    "READ_LESS": "Ver menos"
+  },
+  "ERROR_404": {
+    "TITLE": "Vaites! Parece que esa ruta non existe",
+    "BODY": "Houbo un pequeno desvío no sendeiro. O artigo que buscas non se atopa, pero non te preocupes, perder o rumbo é parte da aventura.",
+    "IMAGE_ALT": "Personaxe confundido indicando que a páxina solicitada non foi atopada"
+  },
+  "WIZARD": {
+    "TITLE": "O teu negocio necesita **Angular?**",
+    "SUBTITLE": "Responde unhas preguntas e atopa a mellor solución para o teu caso particular. Levará menos de 1 minuto.",
+    "STEP_COUNTER": "Paso {{current}} / 03",
+    "WEB": {
+      "TITLE": "O teu negocio ten páxina web?",
+      "DESCRIPTION": "Analicemos a túa presenza dixital actual para definir a mellor estratexia.",
+      "YES": "Si",
+      "YES_DESC": "Teño un sitio web activo",
+      "NO": "Non",
+      "NO_DESC": "Aínda non teño páxina"
+    },
+    "WORDPRESS": {
+      "TITLE": "Creáchela con WordPress ou un CMS similar?",
+      "YES": "Si",
+      "YES_DESC": "Uso un CMS tradicional",
+      "NO": "Non",
+      "NO_DESC": "Desenvolvemento á medida / outro"
+    },
+    "HOSTING": {
+      "TITLE": "Sabes canto pagas ao ano polo hosting?",
+      "DESCRIPTION": "Inclúe servidores compartidos, renovacións automáticas, licenzas ou mantemento de base de datos.",
+      "AMOUNT_LABEL": "Custo anual do hosting en euros",
+      "AMOUNT_PLACEHOLDER": "180",
+      "AMOUNT_SUFFIX": "€/ano",
+      "UNKNOWN": "Non o sei exactamente",
+      "CTA": "Ver diagnóstico"
+    },
+    "BACK": "Atrás",
+    "REPEAT": "Repetir test",
+    "DISCLAIMER": "Oferta non vinculante: primeiro analizo o teu caso e paso orzamento.",
+    "RESULT_MIGRATE": {
+      "PILL": "Diagnóstico técnico · Migración recomendada",
+      "TITLE": "A túa web pide independencia técnica",
+      "BAD_LABEL": "O custo agochado actual",
+      "BAD_TEXT": "Estás pagando de máis por algo que che pode custar case nada. E se non manteñes o teu contorno ao día, a túa web é unha porta aberta.",
+      "BAD_TEXT_AMOUNT": "Pagas <strong>{{amount}} € ao ano</strong> por algo que che pode custar case nada. E se non manteñes o teu contorno ao día, a túa web é unha porta aberta.",
+      "GOOD_LABEL": "Solución Angular + Sanity.io",
+      "GOOD_TEXT": "Migrando a Angular + Sanity.io: hosting gratis grazas a Netlify, ti só pagas o dominio (~12 €/ano). Sen plugins de terceiros, rendemento e SEO reais, e o teu propio panel de administración.",
+      "WORK_LABEL": "Que fago exactamente:",
+      "BULLET_1": "Migración sen perder contido nin SEO.",
+      "BULLET_2": "Contido editable desde Sanity, sen tocar código.",
+      "BULLET_3": "Documentación incluída, sen caixas negras.",
+      "CTA": "Quero saber canto me custaría"
+    },
+    "RESULT_MAINTENANCE": {
+      "PILL": "Estado · Arquitectura non WordPress",
+      "TITLE": "A túa web non está en WordPress.",
+      "SUBTITLE": "Non necesita migración: necesita mantemento.",
+      "PLAN_LABEL": "Plan de preservación e evolución técnica:",
+      "BULLET_1": "Actualizacións de seguridade.",
+      "BULLET_2": "Mellora de experiencia e interface de usuario.",
+      "BULLET_3": "Novas características para a túa web.",
+      "CTA": "Cóntame cantas horas necesitas"
+    },
+    "RESULT_CREATE": {
+      "PILL": "Estado · Novo desenvolvemento",
+      "TITLE": "Non tes web.",
+      "SUBTITLE": "Crearei a web contigo desde cero: Angular + Sanity.io, rápida, sen plugins e editable por ti.",
+      "FOUNDATIONS_LABEL": "Fundamentos do teu novo proxecto:",
+      "BULLET_1": "Arquitectura pensada para o teu negocio.",
+      "BULLET_2": "Contido que ti mesmo xestionas desde Sanity.",
+      "BULLET_3": "Rendemento e SEO desde o primeiro día.",
+      "CTA": "Quero que a fagamos"
+    },
+    "MESSAGES": {
+      "CREATE": "Ola Nomacoda, actualmente non teño páxina web e gustaríame crear unha desde cero utilizando Angular e Sanity.io.",
+      "MAINTENANCE": "Ola Nomacoda, teño un sitio web desenvolvido á medida ou fóra de WordPress e requiro servizo de mantemento continuo e seguridade.",
+      "MIGRATE_AMOUNT": "Ola Nomacoda, realicei o test de migración.\nActualmente teño web en WordPress/similar e pago aproximadamente {{amount}} €/ano.\nGustaríame saber o orzamento exacto para migrar a Angular + Sanity.io.",
+      "MIGRATE_UNKNOWN": "Ola Nomacoda, realicei o test de migración.\nActualmente teño web en WordPress/similar e o custo do hosting é descoñecido / a auditar.\nGustaríame saber o orzamento exacto para migrar a Angular + Sanity.io."
+    }
+  },
+  "N8N_WIZARD": {
+    "TITLE": "Configura a túa solución con **n8n**",
+    "SUBTITLE": "Responde a 3 preguntas no noso lenzo de nodos e descubre como recuperar horas cada semana con fluxos automáticos.",
+    "BACK": "Atrás",
+    "RESTART": "Quero falarche doutra tarefa",
+    "DISCLAIMER": "Oferta non vinculante: avaliamos xuntos a viabilidade técnica antes de comezar.",
+    "A11Y_NEXT_NODE": "Avanzar ao seguinte nodo",
+    "STEPS": {
+      "TASK": {
+        "TITLE": "Que tarefa repetitiva che molesta máis?",
+        "DESCRIPTION": "Fálame do proceso manual que máis fricción xera no teu día a día ou no teu negocio.",
+        "LABEL": "Tarefa repetitiva que queres automatizar",
+        "PLACEHOLDER": "Ex: Todos os luns teño que sincronizar manualmente os pedidos de Shopify coa base de datos de Airtable, xerar facturas en PDF e enviar alertas de WhatsApp se falta stock...",
+        "CTA": "Seguinte nodo"
+      },
+      "HOURS": {
+        "TITLE": "Canto tempo á semana ocupas nesa tarefa?",
+        "DESCRIPTION": "Dáme unha estimación das horas semanais que lle dedicas a esta tarefa para saber cantas horas che podo aforrar facendo que un fluxo de traballo de N8N a faga por ti.",
+        "LABEL": "Horas á semana que ocupa a tarefa",
+        "PLACEHOLDER": "10",
+        "SUFFIX": "Horas / sem",
+        "CTA": "Seguinte nodo"
+      },
+      "OBJECTIVE": {
+        "TITLE": "Que che gustaría facer co tempo que che vou devolver?",
+        "DESCRIPTION": "O propósito de automatizar é delegar as tarefas mecánicas a unha máquina para que ti manteñas o foco no que de verdade te move.",
+        "LABEL": "Que farías co tempo recuperado",
+        "PLACEHOLDER": "Ex: Adicarme a pechar máis clientes comerciais, escalar a estratexia de produto, compoñer ou simplemente descansar os venres sen apagar lumes manuais...",
+        "CTA": "Xerar diagnóstico de automatización"
+      }
+    },
+    "RESULT": {
+      "HEADLINE": "Automatizarei esta tarefa con N8N",
+      "SUBTITLE": "Agendarei unha reunión de ~30 minutos contigo, prepararei un orzamento axustado e, en menos dun mes, terás un fluxo de traballo automático cun mes máis de mantemento gratuíto.",
+      "BREAKDOWN_LABEL": "Arquitectura base do fluxo",
+      "ITEM_1_TITLE": "Fluxo personalizado en n8n autoaloxado ou cloud",
+      "ITEM_1_DESC": "Deseñado con modularidade, alertas por fallo e idempotencia ante erros.",
+      "ITEM_2_TITLE": "Custo de infraestrutura optimizado (~20€ / ano)",
+      "ITEM_2_DESC": "Despregue lixeiro no teu VPS ou directamente con N8N.",
+      "ITEM_3_TITLE": "Documentación paso a paso e sen caixas negras",
+      "ITEM_3_DESC": "Unha vez rematado o desenvolvemento, ti tes pleno acceso ao fluxo, poderás modificalo ou actualizalo sen necesidade de contratarme de novo.",
+      "CTA": "Quero que fagamos isto"
+    },
+    "MESSAGES": {
+      "LEAD": "Ola Nomacoda, gustaríame automatizar a tarefa de {{task}}, xa que me consome {{hours}} horas á semana. \nEncantaríame {{objective}} co tempo recuperado.\nGustaríame que montásemos este fluxo xuntos."
+    }
+  },
+  "TUTORING": {
+    "TERMINAL": {
+      "BREADCRUMB": {
+        "WS": "workspace",
+        "DIR": "mentorship",
+        "FILE": "titorias.sh"
+      },
+      "SIDEBAR": {
+        "EXPLORER": "Explorador",
+        "GROUP": "NOMACODA-HUB",
+        "FILE_TUTORING": "titorías.md",
+        "FILE_CONTACT": "contacto.md",
+        "BADGE_ACTIVE": "active",
+        "STATS_TITLE": "TITORÍA STATS",
+        "STATS_FCT_LABEL": "Aprobados FCT:",
+        "STATS_FCT_VALUE": "100%",
+        "STATS_FORMAT_LABEL": "Formato:",
+        "STATS_FORMAT_VALUE": "1 a 1 Discord",
+        "STATS_LIVE_LABEL": "Extensión:",
+        "STATS_LIVE_VALUE": "Live Share",
+        "CHANNEL_TITLE": "Canle Discord privada",
+        "CHANNEL_SUBTITLE": "● Resolución diaria de dúbidas"
+      },
+      "TABS": {
+        "TERMINAL": "terminal: solicitar_titoria.sh",
+        "BADGE_RUNNING": "running",
+        "README": "README.md",
+        "CONF": "discord-channel.conf"
+      },
+      "TOPBAR": {
+        "ENGINE": "nomacoda@cli-engine v2.6.4"
+      },
+      "STATUSBAR": {
+        "BRANCH": "master*",
+        "ERRORS": "0 errors, 0 warnings",
+        "LANG": "TypeScript / Shell"
+      },
+      "BANNER": {
+        "TITLE": "Nomacoda DAW / DAM Interactive Mentorship Engine [v2.6.4]",
+        "DESCRIPTION": "Sistema interactivo de diagnóstico, reforzo curricular e soporte a Proxectos de Ciclo.",
+        "HINT": "Escribe as túas respostas na terminal e preme Enter. As materias elíxense por número (ex: 1,3,4)."
+      },
+      "BOOT": {
+        "CHECK_MODULES": "Verificando módulos de FP informática...",
+        "CHECK_CHANNEL": "Canle de comunicación: Discord + VS Code LiveShare...",
+        "START": "Iniciando asistente de configuración personalizado:"
+      },
+      "QUESTIONS": {
+        "CYCLE": "Que ciclo estás estudando?",
+        "CYCLE_HINT": "(DAW / DAM)",
+        "YEAR": "En que ano estás?",
+        "YEAR_HINT": "(1º / 2º)",
+        "SUBJECTS": "Con que materias necesitas axuda?",
+        "SUBJECTS_HINT": "(números separados por comas, ex: 1,3,4)",
+        "HOURS": "Cantas horas á semana queres dedicarlle?",
+        "HOURS_HINT": "(ex: 4)",
+        "CONFIRM": "Mensaxe gardada! Desexas contactar comigo para agendar unha primeira clase gratuíta de ~30 minutos?",
+        "CONFIRM_HINT": "(Y/N)",
+        "CLEAR_HINT_END": "- Limpa a consola "
+      },
+      "ERRORS": {
+        "CYCLE": "Valor non recoñecido. Escribe daw ou dam.",
+        "YEAR": "Valor non recoñecido. Escribe 1 ou 2.",
+        "SUBJECTS": "Selección non válida: escribe números do 1 ao {{max}} separados por comas.",
+        "HOURS": "Valor non recoñecido. Escribe só un número de horas (ex: 4).",
+        "CONFIRM": "Valor non recoñecido. Escribe Y ou N."
+      },
+      "ECHO": {
+        "CYCLE": "Ciclo:",
+        "YEAR": "Curso:",
+        "SUBJECTS": "Materias:",
+        "HOURS": "Horas semanais:"
+      },
+      "SUMMARY": {
+        "BUILDING": "Xerando payload para o formulario de contacto...",
+        "BUILD_OK": "[build] Serializando parámetros do alumno... OK",
+        "SOCKET_OK": "[socket] Comprobando dispoñibilidade en servidor Discord... CANLE LISTA",
+        "DISPATCH": "[200 OK] Solicitude preparada. Abrindo /contacto coa mensaxe precargada...",
+        "SENT_LABEL": "Solicitude enviada. Escribe clear para volver comezar."
+      },
+      "MESSAGE": {
+        "WITH_PROJECT": "Ola Nomacoda, son un alumno de {{year}} de {{cycle}} e necesito axuda con {{subjects}}. Quero dedicar {{hours}} á semana. \nEspero a túa resposta.",
+        "DISCLAIMER": "Mensaxe xerada desde a terminal de titorías (/tutoring); suxeita a dispoñibilidade horaria."
+      },
+      "SUBJECTS": {
+        "FCT": "FCT — Proxecto final",
+        "PROGRAMMING": "Programación",
+        "DATABASES": "Bases de datos",
+        "SYSTEMS": "Sistemas informáticos",
+        "MARKUP_LANGUAGES": "Linguaxes de marcas",
+        "DEV_ENVIRONMENTS": "Contornos de desenvolvemento",
+        "DATA_ACCESS": "Acceso a datos",
+        "INTERFACES": "Desenvolvemento de interfaces",
+        "MOBILE": "Programación móbil",
+        "PROCESSES": "Programación de servizos e procesos",
+        "ERP_SGE": "Sistemas de xestión empresarial",
+        "WEB_CLIENT": "Desenvolvemento web en contorno cliente",
+        "WEB_SERVER": "Desenvolvemento web en contorno servidor",
+        "DEPLOYMENT": "Despregue de aplicacións web"
+      }
+    }
+  },
+  "ROUTE": {
+    "PORTFOLIO": "Portfolio",
+    "BLOG": "Blog",
+    "BLOG_POST": "Artigo do blog",
+    "ABOUT": "Sobre min",
+    "REVIEWS": "Opinións",
+    "CONTACT": "Contacto",
+    "SUCCESS_CASES": "Casos de éxito",
+    "ANGULAR": "Angular",
+    "N8N": "N8N",
+    "TUTORING": "Titorías",
+    "NOT_FOUND": "Páxina non atopada"
+  },
+  "SEO": {
+    "PORTFOLIO": {
+      "TITLE": "Nomacoda | Desenvolvemento Angular e automatizacións n8n",
+      "DESCRIPTION": "Desenvolvedor front-end freelance: migracións a Angular, automatizacións n8n para músicos e autónomos e titorías de DAW/DAM."
+    },
+    "REVIEWS": {
+      "TITLE": "Opinións de clientes | Nomacoda",
+      "DESCRIPTION": "Desenvolvedor front-end freelance: migracións a Angular, automatizacións n8n para músicos e autónomos e titorías de DAW/DAM."
+    },
+    "CONTACT": {
+      "TITLE": "Contacto | Nomacoda",
+      "DESCRIPTION": "Desenvolvedor front-end freelance: migracións a Angular, automatizacións n8n para músicos e autónomos e titorías de DAW/DAM."
+    },
+    "SUCCESS_CASES": {
+      "TITLE": "Casos de éxito | Nomacoda",
+      "DESCRIPTION": "Desenvolvedor front-end freelance: migracións a Angular, automatizacións n8n para músicos e autónomos e titorías de DAW/DAM."
+    },
+    "ABOUT": {
+      "TITLE": "Sobre min: Diego Carneiro, desenvolvedor front-end | Nomacoda",
+      "DESCRIPTION": "Quen está detrás de Nomacoda: traxectoria e forma de traballar de Diego Carneiro, desenvolvedor front-end freelance."
+    },
+    "ANGULAR": {
+      "TITLE": "Migración a Angular con Sanity | Nomacoda",
+      "DESCRIPTION": "Migra a túa web a Angular e Sanity sen perder contido nin SEO. Responde unhas preguntas e descubre que necesita o teu proxecto."
+    },
+    "N8N": {
+      "TITLE": "Automatizacións con n8n para autónomos | Nomacoda",
+      "DESCRIPTION": "Fluxos n8n á medida para copias de seguridade, sincronizacións e tarefas repetitivas. Recupera horas cada semana."
+    },
+    "TUTORING": {
+      "TITLE": "Titorías de DAW e DAM | Nomacoda",
+      "DESCRIPTION": "Clases particulares un a un para ciclos de DAW e DAM: arquitectura, código e revisión final do teu proxecto."
+    },
+    "BLOG": {
+      "TITLE": "Blog sobre Angular, n8n e desenvolvemento web | Nomacoda",
+      "DESCRIPTION": "Artigos sobre Angular, automatizacións con n8n e desenvolvemento web consciente."
+    },
+    "BLOG_POST": {
+      "TITLE": "Artigo do blog | Nomacoda",
+      "DESCRIPTION": "Artigo do blog de Nomacoda sobre desenvolvemento web e automatizacións."
+    },
+    "NOT_FOUND": {
+      "TITLE": "Páxina non atopada | Nomacoda",
+      "DESCRIPTION": "A páxina que buscas non existe."
+    }
+  }
+}

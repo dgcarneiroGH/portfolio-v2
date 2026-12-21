@@ -1,5 +1,8 @@
-import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient, withXhr } from '@angular/common/http';
+import {
+  HttpTestingController,
+  provideHttpClientTesting
+} from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { ReviewInquiry } from '../interfaces/review-inquiry.interface';
 import { ReviewsService } from './reviews.service';
@@ -14,7 +17,7 @@ describe('ReviewsService', () => {
     TestBed.configureTestingModule({
       providers: [
         ReviewsService,
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting()
       ]
     });
@@ -40,7 +43,7 @@ describe('ReviewsService', () => {
         origin: 'nomacoda_portfolio'
       };
 
-      service.sendReview(mockReview).subscribe(res => {
+      service.sendReview(mockReview).subscribe((res) => {
         expect(res).toBeTruthy();
       });
 
@@ -79,11 +82,16 @@ describe('ReviewsService', () => {
 
       let errorThrown = false;
       service.sendReview(mockReview).subscribe({
-        error: () => { errorThrown = true; }
+        error: () => {
+          errorThrown = true;
+        }
       });
 
       const req = httpMock.expectOne(mockEndpoint);
-      req.flush('Server error', { status: 500, statusText: 'Internal Server Error' });
+      req.flush('Server error', {
+        status: 500,
+        statusText: 'Internal Server Error'
+      });
 
       expect(errorThrown).toBeTrue();
     });

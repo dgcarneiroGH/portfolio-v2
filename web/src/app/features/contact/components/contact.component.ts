@@ -1,15 +1,19 @@
-import { Component, inject, Input, signal } from '@angular/core';
+import {
+  Component,
+  inject,
+  Input,
+  signal,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { ContactFormComponent } from './contact-form/contact-form.component';
 @Component({
   standalone: true,
   selector: 'app-contact',
-  imports: [
-    TranslateModule,
-    ContactFormComponent
-  ],
+  imports: [TranslateModule, ContactFormComponent],
   templateUrl: './contact.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './contact.component.scss'
 })
 export class ContactComponent {

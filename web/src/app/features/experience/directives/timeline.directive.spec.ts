@@ -1,4 +1,7 @@
-import { provideZonelessChangeDetection } from '@angular/core';
+import {
+  provideZonelessChangeDetection,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -10,6 +13,7 @@ import { TimelineDirective } from './timeline.directive';
     [className]="'in-view'"
     style="height:10px"
   ></div>`,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TimelineDirective]
 })
 class TestHostComponent {}

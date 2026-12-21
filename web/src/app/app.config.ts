@@ -6,13 +6,18 @@ import {
   withInterceptorsFromDi
 } from '@angular/common/http';
 import localeEn from '@angular/common/locales/en';
+import localeGl from '@angular/common/locales/gl';
 import localeEs from '@angular/common/locales/es';
 import {
   ApplicationConfig,
   importProvidersFrom,
   provideZonelessChangeDetection
 } from '@angular/core';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import {
+  provideClientHydration,
+  withEventReplay,
+  withNoIncrementalHydration
+} from '@angular/platform-browser';
 import {
   provideRouter,
   RouteReuseStrategy,
@@ -42,9 +47,7 @@ export class I18nCompositeLoader implements TranslateLoader {
   }
 
   getTranslation(lang: string): Observable<Record<string, unknown>> {
-    return lang === 'es-ES'
-      ? of(esEs)
-      : this.httpLoader.getTranslation(lang);
+    return lang === 'es-ES' ? of(esEs) : this.httpLoader.getTranslation(lang);
   }
 }
 
@@ -54,12 +57,13 @@ export function I18nLoaderFactory(http: HttpClient) {
 
 registerLocaleData(localeEs, 'es-ES');
 registerLocaleData(localeEn, 'en-US');
+registerLocaleData(localeGl, 'gl-ES');
 
 /** Configuración común al navegador y al prerenderizado. */
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
-    provideClientHydration(withEventReplay()),
+    provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
     { provide: RouteReuseStrategy, useClass: OnePagerReuseStrategy },
     provideRouter(
       routes,

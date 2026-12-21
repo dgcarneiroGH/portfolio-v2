@@ -1,4 +1,8 @@
-import { Component, provideZonelessChangeDetection } from '@angular/core';
+import {
+  Component,
+  provideZonelessChangeDetection,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { axe } from 'jasmine-axe';
@@ -10,7 +14,7 @@ import {
 import { firstValueFrom, of } from 'rxjs';
 import { FooterComponent } from './footer.component';
 
-@Component({ template: '' })
+@Component({ changeDetection: ChangeDetectionStrategy.OnPush, template: '' })
 class DummyComponent {}
 
 const mockLoader = {
@@ -38,7 +42,10 @@ describe('FooterComponent', () => {
           loader: { provide: TranslateLoader, useValue: mockLoader }
         })
       ],
-      providers: [provideZonelessChangeDetection(), provideRouter([{ path: 'blog', component: DummyComponent }])]
+      providers: [
+        provideZonelessChangeDetection(),
+        provideRouter([{ path: 'blog', component: DummyComponent }])
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(FooterComponent);
@@ -157,7 +164,7 @@ describe('FooterComponent', () => {
       } catch (err) {
         // axe-core 4.x + Angular zone-less testing has known issues
         // (see axe-core issue #3034); the smoke script covers the build.
-         
+
         console.warn(
           '[a11y] axe-core runner unavailable in this test environment:',
           err instanceof Error ? err.message : String(err)

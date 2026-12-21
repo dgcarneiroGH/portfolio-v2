@@ -1,5 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
+import {
+  Component,
+  inject,
+  signal,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { ContactInquiry } from '../../interfaces/contact-inquiry.interface';
@@ -17,9 +22,10 @@ interface FormStatus {
 @Component({
   selector: 'app-contact-form',
   standalone: true,
-  providers:[ContactService],
+  providers: [ContactService],
   imports: [CommonModule, ReactiveFormsModule, TranslateModule],
   templateUrl: './contact-form.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['./contact-form.component.scss']
 })
 export class ContactFormComponent {
@@ -49,7 +55,11 @@ export class ContactFormComponent {
     const wizardLead = inject(WebMigrationWizardService).consumePendingLead();
     const n8nLead = inject(N8nWorkflowService).consumePendingLead();
     const tutoringLead = inject(TutoringTerminalService).consumePendingLead();
-    const message = [wizardLead?.message, n8nLead?.message, tutoringLead?.message]
+    const message = [
+      wizardLead?.message,
+      n8nLead?.message,
+      tutoringLead?.message
+    ]
       .filter((part): part is string => !!part)
       .join('\n\n');
     if (message) {

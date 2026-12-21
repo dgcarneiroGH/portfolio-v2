@@ -280,7 +280,7 @@ describe('PostCardComponent', () => {
       fixture.componentRef.setInput('image', testImage);
       fixture.detectChanges();
 
-      expect(component.bgUrl).toBe('https://example.com/image.jpg');
+      expect(component.bgUrl).toBe('https://example.com/image.jpg&fm=webp&q=70');
       expect(mockSanityService.imageBuilder).toHaveBeenCalledWith(testImage);
     });
 
@@ -315,7 +315,7 @@ describe('PostCardComponent', () => {
       expect(mockWidth).toHaveBeenCalledWith(1200);
       expect(mockHeight).toHaveBeenCalledWith(800);
       expect(mockUrl).toHaveBeenCalled();
-      expect(url).toBe('https://example.com/image.jpg');
+      expect(url).toBe('https://example.com/image.jpg&fm=webp&q=70');
     });
 
     it('should handle null URL from sanity service', () => {
@@ -377,7 +377,7 @@ describe('PostCardComponent', () => {
       expect(component.image).toBe(testData.image);
 
       expect(component.categoryLabel).toBeTruthy();
-      expect(component.bgUrl).toBe('https://example.com/image.jpg');
+      expect(component.bgUrl).toBe('https://example.com/image.jpg&fm=webp&q=70');
     });
 
     it('should work with only required inputs set', () => {

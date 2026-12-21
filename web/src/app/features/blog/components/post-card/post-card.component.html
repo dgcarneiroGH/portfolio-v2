@@ -4,7 +4,18 @@
 >
   <div class="post-card__media">
     @if (bgUrl) {
-      <img class="post-card__image" [src]="bgUrl" alt="" />
+      <img
+        class="post-card__image"
+        [src]="bgUrl"
+        [attr.srcset]="bgSrcset"
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        width="800"
+        height="533"
+        [attr.loading]="featured ? 'eager' : 'lazy'"
+        [attr.fetchpriority]="featured ? 'high' : null"
+        decoding="async"
+        alt=""
+      />
     }
     <div class="post-card__media-overlay"></div>
   </div>

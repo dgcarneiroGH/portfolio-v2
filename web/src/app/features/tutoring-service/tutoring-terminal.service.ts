@@ -714,9 +714,12 @@ export class TutoringTerminalService implements OnDestroy {
     const labels = subjects.map((id) =>
       this.translate.instant(`${KEYS}.SUBJECTS.${id}`)
     );
-    const connector = (this.translate.currentLang ?? '').startsWith('es')
+    const lang = this.translate.currentLang ?? '';
+    const connector = lang.startsWith('es')
       ? ' y '
-      : ' and ';
+      : lang.startsWith('gl')
+        ? ' e '
+        : ' and ';
     if (labels.length <= 1) return labels.join('');
     return `${labels.slice(0, -1).join(', ')}${connector}${labels[labels.length - 1]}`;
   }

@@ -20,7 +20,11 @@
     <div class="selected-language">
       <img
         class="flag-icon"
-        [src]="'assets/images/flags/' + currentLanguage()?.flag + '.avif'"
+        [src]="
+          'assets/images/flags/' +
+          $safeNavigationMigration(currentLanguage()?.flag) +
+          '.avif'
+        "
         width="24"
         height="18"
         alt=""

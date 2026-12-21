@@ -6,9 +6,10 @@ import {
   inject,
   OnDestroy,
   OnInit,
-  signal
+  signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
@@ -42,6 +43,7 @@ import { HighlightTextComponent } from '../../../shared/components/highlight-tex
   ],
   providers: [LangTagPipe],
   templateUrl: './blog.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['./blog.component.scss']
 })
 export class BlogComponent implements OnInit, OnDestroy {
@@ -78,12 +80,17 @@ export class BlogComponent implements OnInit, OnDestroy {
     return allPosts.filter((post) => post.category === currentFilter);
   });
 
+  // El cuerpo (Portable Text → HTML) solo se convierte para el artículo
+  // abierto: el listado y los adyacentes no lo necesitan.
   selectedPost = computed(() => {
     const slug = this._currentSlug();
     if (!slug) return null;
-    return (
-      this.processedArticles().find((article) => article.slug === slug) ?? null
-    );
+    const post = this.processedArticles().find((a) => a.slug === slug);
+    if (!post) return null;
+    const raw = this._sanityService.posts().find((p) => p.slug === slug);
+    if (!raw) return post;
+    const langCode = this.currentLang()?.startsWith('en') ? 'en' : 'es';
+    return { ...post, body: this._processBody(raw, langCode) };
   });
 
   // Artículos adyacentes al seleccionado en el listado (desc por
@@ -98,16 +105,14 @@ export class BlogComponent implements OnInit, OnDestroy {
     };
   });
 
-  vm = computed(
-    (): BlogViewModel => ({
-      posts: this.filteredPosts(),
-      hasSlug: !!this._currentSlug(),
-      selectedPost: this.selectedPost(),
-      previousPost: this.adjacentPosts().previous,
-      nextPost: this.adjacentPosts().next,
-      currentLocale: this.currentLang()
-    })
-  );
+  vm = computed((): BlogViewModel => ({
+    posts: this.filteredPosts(),
+    hasSlug: !!this._currentSlug(),
+    selectedPost: this.selectedPost(),
+    previousPost: this.adjacentPosts().previous,
+    nextPost: this.adjacentPosts().next,
+    currentLocale: this.currentLang()
+  }));
 
   posts = this._sanityService.posts;
   loading = this._sanityService.loading;
@@ -174,6 +179,14 @@ export class BlogComponent implements OnInit, OnDestroy {
     this._currentFilter.set(category);
   }
 
+  private _processBody(article: Post, langCode: 'es' | 'en'): SafeHtml {
+    const bodyContent: BodyContent =
+      langCode === 'en' && article.body.en ? article.body.en : article.body.es;
+    const rawHtml = this._sanityService.portableTextToHtml(bodyContent);
+    const tagged = this._langTagPipe.transform(rawHtml);
+    return this._sanitizer.bypassSecurityTrustHtml(tagged);
+  }
+
   private _processPost(article: Post, langCode: 'es' | 'en'): ProcessedPost {
     const title =
       langCode === 'en' && article.title.en
@@ -184,13 +197,6 @@ export class BlogComponent implements OnInit, OnDestroy {
       langCode === 'en' && article.excerpt.en
         ? article.excerpt.en
         : article.excerpt.es;
-
-    const bodyContent: BodyContent =
-      langCode === 'en' && article.body.en ? article.body.en : article.body.es;
-
-    const rawHtml = this._sanityService.portableTextToHtml(bodyContent);
-    const tagged = this._langTagPipe.transform(rawHtml);
-    const safeHtml = this._sanitizer.bypassSecurityTrustHtml(tagged);
 
     const imageUrl = article.image
       ? this._sanityService
@@ -206,7 +212,7 @@ export class BlogComponent implements OnInit, OnDestroy {
       publishedAt: article.publishedAt,
       title,
       excerpt,
-      body: safeHtml,
+      body: '',
       imageUrl,
       image: article.image,
       category: article.category,

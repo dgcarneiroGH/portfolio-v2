@@ -1,4 +1,10 @@
-import { Component, EventEmitter, Output, signal } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Output,
+  signal,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { BLOG_FILTERS } from '../../constants/blog-filter.constants';
 import { BlogFilter, PostCategoryType } from '../../models/blog-filter.model';
 import { TranslateModule } from '@ngx-translate/core';
@@ -8,6 +14,7 @@ import { TranslateModule } from '@ngx-translate/core';
   standalone: true,
   templateUrl: './blog-filter.component.html',
   styleUrls: ['./blog-filter.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TranslateModule]
 })
 export class BlogFilterComponent {

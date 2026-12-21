@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { HeroCodeWindowComponent } from './code-window/code-window.component';
@@ -10,7 +10,13 @@ import { HighlightTextComponent } from '../../../shared/components/highlight-tex
   standalone: true,
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
-  imports: [TranslateModule, RouterLink, SkillsComponent, HeroCodeWindowComponent, HighlightTextComponent]
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    TranslateModule,
+    RouterLink,
+    SkillsComponent,
+    HeroCodeWindowComponent,
+    HighlightTextComponent
+  ]
 })
-export class HomeComponent {
-}
+export class HomeComponent {}

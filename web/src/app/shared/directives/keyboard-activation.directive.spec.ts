@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { KeyboardActivationDirective } from './keyboard-activation.directive';
@@ -15,6 +15,7 @@ import { KeyboardActivationDirective } from './keyboard-activation.directive';
       Interactive Element
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [KeyboardActivationDirective]
 })
 class TestHostComponent {

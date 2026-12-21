@@ -1,10 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router, Routes, provideRouter } from '@angular/router';
 import { SectionsNavService } from './sections-nav.service';
 
-@Component({ selector: 'app-dummy-nav-page', template: '' })
+@Component({
+  selector: 'app-dummy-nav-page',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ''
+})
 class DummyNavPage {}
 
 const NAV_ROUTES: Routes = [
@@ -15,7 +19,9 @@ const NAV_ROUTES: Routes = [
     component: DummyNavPage,
     // Resolver lento: mantiene la navegación "en vuelo" durante el test
     // para reproducir la carrera spy ↔ navegación de usuario.
-    resolve: { slow: () => new Promise((resolve) => setTimeout(() => resolve(true), 50)) }
+    resolve: {
+      slow: () => new Promise((resolve) => setTimeout(() => resolve(true), 50))
+    }
   },
   { path: 'reviews', component: DummyNavPage }
 ];
@@ -43,7 +49,9 @@ describe('SectionsNavService', () => {
       service.updateActive('reviews');
 
       expect(service.activeSection()).toBe('reviews');
-      expect(router.navigateByUrl).toHaveBeenCalledWith('/reviews', { replaceUrl: true });
+      expect(router.navigateByUrl).toHaveBeenCalledWith('/reviews', {
+        replaceUrl: true
+      });
     });
 
     it('no navega si la sección activa ya es la solicitada', () => {
@@ -105,7 +113,10 @@ describe('SectionsNavService', () => {
 
       service.scrollTo('reviews');
 
-      expect(scrollSpy).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+      expect(scrollSpy).toHaveBeenCalledWith({
+        behavior: 'smooth',
+        block: 'start'
+      });
       expect(focusSpy).toHaveBeenCalledWith({ preventScroll: true });
       expect(section.getAttribute('tabindex')).toBe('-1');
 
@@ -121,7 +132,10 @@ describe('SectionsNavService', () => {
 
       service.scrollTo('contact', 'auto');
 
-      expect(scrollSpy).toHaveBeenCalledWith({ behavior: 'auto', block: 'start' });
+      expect(scrollSpy).toHaveBeenCalledWith({
+        behavior: 'auto',
+        block: 'start'
+      });
 
       document.body.removeChild(section);
     });
@@ -137,7 +151,10 @@ describe('SectionsNavService', () => {
       let resolveB!: (value: boolean) => void;
       const promiseA = new Promise<boolean>((resolve) => (resolveA = resolve));
       const promiseB = new Promise<boolean>((resolve) => (resolveB = resolve));
-      (router.navigateByUrl as jasmine.Spy).and.returnValues(promiseA, promiseB);
+      (router.navigateByUrl as jasmine.Spy).and.returnValues(
+        promiseA,
+        promiseB
+      );
 
       service.updateActive('reviews'); // marcador '/reviews', promesa A en vuelo
       service.updateActive('contact'); // marcador '/contact' (sobrescribe; A será superseded)

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, Routes, provideRouter } from '@angular/router';
@@ -17,22 +17,46 @@ import {
  * (envoltorios apilados con id), no el contenido de cada sección, que tiene
  * specs propias.
  */
-@Component({ selector: 'app-home', template: '' })
+@Component({
+  selector: 'app-home',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ''
+})
 class HomeStub {}
 
-@Component({ selector: 'app-differentiation-radar', template: '' })
+@Component({
+  selector: 'app-differentiation-radar',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ''
+})
 class DifferentiationRadarStub {}
 
-@Component({ selector: 'app-services', template: '' })
+@Component({
+  selector: 'app-services',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ''
+})
 class ServicesStub {}
 
-@Component({ selector: 'app-success-cases', template: '' })
+@Component({
+  selector: 'app-success-cases',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ''
+})
 class SuccessCasesStub {}
 
-@Component({ selector: 'app-reviews', template: '' })
+@Component({
+  selector: 'app-reviews',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ''
+})
 class ReviewsStub {}
 
-@Component({ selector: 'app-contact', template: '' })
+@Component({
+  selector: 'app-contact',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ''
+})
 class ContactStub {}
 
 /**
@@ -72,13 +96,20 @@ class FakeIntersectionObserver {
   fire(visibleIds: Set<string>): void {
     const entries = this.observed.map(
       (target) =>
-        ({ target, isIntersecting: visibleIds.has(target.id) }) as IntersectionObserverEntry
+        ({
+          target,
+          isIntersecting: visibleIds.has(target.id)
+        }) as IntersectionObserverEntry
     );
     this.callback(entries, this as unknown as IntersectionObserver);
   }
 }
 
-@Component({ selector: 'app-dummy-page', template: '' })
+@Component({
+  selector: 'app-dummy-page',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ''
+})
 class DummyPage {}
 
 const TEST_ROUTES: Routes = [
@@ -99,7 +130,9 @@ describe('SectionsPageComponent', () => {
   /** Última instancia del IO falso creada (la del fixture bajo test). */
   function spy(): FakeIntersectionObserver {
     const instance = FakeIntersectionObserver.instances.at(-1);
-    expect(instance).withContext('el componente crea un IntersectionObserver').toBeTruthy();
+    expect(instance)
+      .withContext('el componente crea un IntersectionObserver')
+      .toBeTruthy();
     return instance!;
   }
 
@@ -141,8 +174,9 @@ describe('SectionsPageComponent', () => {
     spyOn(router, 'navigateByUrl');
 
     originalIntersectionObserver = window.IntersectionObserver;
-    (window as Window & { IntersectionObserver: unknown }).IntersectionObserver =
-      FakeIntersectionObserver;
+    (
+      window as Window & { IntersectionObserver: unknown }
+    ).IntersectionObserver = FakeIntersectionObserver;
     FakeIntersectionObserver.instances = [];
 
     fixture = TestBed.createComponent(SectionsPageComponent);
@@ -153,8 +187,9 @@ describe('SectionsPageComponent', () => {
 
   afterEach(() => {
     fixture.destroy();
-    (window as Window & { IntersectionObserver: unknown }).IntersectionObserver =
-      originalIntersectionObserver;
+    (
+      window as Window & { IntersectionObserver: unknown }
+    ).IntersectionObserver = originalIntersectionObserver;
   });
 
   it('should create', () => {
@@ -277,7 +312,9 @@ describe('SectionsPageComponent', () => {
     it('actualiza la sección activa y sincroniza la URL con replaceUrl al cruzar el umbral', () => {
       spy().fire(new Set(['success-cases']));
 
-      expect(router.navigateByUrl).toHaveBeenCalledWith('/success-cases', { replaceUrl: true });
+      expect(router.navigateByUrl).toHaveBeenCalledWith('/success-cases', {
+        replaceUrl: true
+      });
     });
 
     it('elige la primera sección en orden DOM cuando dos se solapan en el umbral', () => {
@@ -289,7 +326,9 @@ describe('SectionsPageComponent', () => {
     it('navega a la última sección visible cuando la primera ya no intersecta', () => {
       spy().fire(new Set(['contact']));
 
-      expect(router.navigateByUrl).toHaveBeenCalledWith('/contact', { replaceUrl: true });
+      expect(router.navigateByUrl).toHaveBeenCalledWith('/contact', {
+        replaceUrl: true
+      });
     });
 
     it('desconecta el observer al destruirse el componente', () => {
@@ -341,7 +380,9 @@ describe('SectionsPageComponent', () => {
       fixture.elementRef.nativeElement.remove();
 
       const scrollToSpy = spyOn(navService, 'scrollTo').and.callThrough();
-      const navCallsBefore = (router.navigateByUrl as jasmine.Spy).calls.count();
+      const navCallsBefore = (
+        router.navigateByUrl as jasmine.Spy
+      ).calls.count();
 
       const deepFixture = TestBed.createComponent(SectionsPageComponent);
       deepFixture.detectChanges();
@@ -349,7 +390,9 @@ describe('SectionsPageComponent', () => {
       deepFixture.detectChanges();
 
       expect(scrollToSpy).toHaveBeenCalledWith('success-cases', 'auto');
-      expect((router.navigateByUrl as jasmine.Spy).calls.count()).toBe(navCallsBefore);
+      expect((router.navigateByUrl as jasmine.Spy).calls.count()).toBe(
+        navCallsBefore
+      );
 
       deepFixture.destroy();
     });
@@ -366,4 +409,3 @@ describe('SectionsPageComponent', () => {
     });
   });
 });
-

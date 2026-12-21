@@ -1,4 +1,8 @@
-import { provideZonelessChangeDetection, signal } from '@angular/core';
+import {
+  provideZonelessChangeDetection,
+  signal,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter, Routes } from '@angular/router';
@@ -10,10 +14,18 @@ import { LangService } from './core/services/lang.service';
 
 const mockLoader = { getTranslation: () => of({}) };
 
-@Component({ selector: 'app-dummy-one-pager', template: '' })
+@Component({
+  selector: 'app-dummy-one-pager',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ''
+})
 class DummyOnePager {}
 
-@Component({ selector: 'app-dummy-blog', template: '' })
+@Component({
+  selector: 'app-dummy-blog',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: ''
+})
 class DummyBlog {}
 
 const SPEC_ROUTES: Routes = [
@@ -165,10 +177,14 @@ describe('AppComponent', () => {
 
     it('aplica el tema de servicio theme-n8n en su ruta y lo retira al salir', async () => {
       await navigate('/n8n');
-      expect(document.documentElement.classList.contains('theme-n8n')).toBeTrue();
+      expect(
+        document.documentElement.classList.contains('theme-n8n')
+      ).toBeTrue();
 
       await navigate('/contact');
-      expect(document.documentElement.classList.contains('theme-n8n')).toBeFalse();
+      expect(
+        document.documentElement.classList.contains('theme-n8n')
+      ).toBeFalse();
     });
 
     it('aplica el tema de servicio theme-tutoring en su ruta y lo retira al salir', async () => {
@@ -222,7 +238,7 @@ describe('AppComponent', () => {
         // "Right-hand side of 'instanceof' is not callable" issues
         // (see axe-core issue #3034). Skip rather than block CI;
         // the smoke script `npm run a11y:smoke` covers this case against the build.
-         
+
         console.warn(
           '[a11y] axe-core runner unavailable in this test environment:',
           err instanceof Error ? err.message : String(err)

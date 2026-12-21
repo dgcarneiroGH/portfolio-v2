@@ -1,5 +1,6 @@
 import es from '../../assets/i18n/es-ES.json';
 import en from '../../assets/i18n/en-US.json';
+import gl from '../../assets/i18n/gl-ES.json';
 
 /**
  * Contrato del resaltado de palabras clave en las traducciones:
@@ -53,11 +54,23 @@ const ABOUT_HIDDEN_MESSAGE: Record<string, string[]> = {
     'a good cause',
     "Trust isn't asked for; it is built",
     'my commitment to you'
+  ],
+  'gl-ES': [
+    'Diego',
+    'busca',
+    'algo máis que o beneficio económico',
+    'boa causa',
+    'A confianza non se pide, constrúese',
+    'o meu compromiso contigo'
   ]
 };
 
 describe('i18n highlight consistency', () => {
-  const locales = { 'es-ES': flatten(es as Dict), 'en-US': flatten(en as Dict) };
+  const locales = {
+    'es-ES': flatten(es as Dict),
+    'en-US': flatten(en as Dict),
+    'gl-ES': flatten(gl as Dict)
+  };
 
   for (const [lang, dict] of Object.entries(locales)) {
     it(`${lang}: should not split titles into *_HIGHLIGHT keys`, () => {

@@ -1,5 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  Input,
+  OnChanges
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { SanityService } from '../../../../core/services/sanity.service';
@@ -12,9 +18,10 @@ import { SanityImage } from '../../../../core/models/sanity.models';
   standalone: true,
   imports: [CommonModule, RouterLink, TranslateModule],
   templateUrl: './post-card.component.html',
-  styleUrls: ['./post-card.component.scss']
+  styleUrls: ['./post-card.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class PostCardComponent {
+export class PostCardComponent implements OnChanges {
   private _sanityService = inject(SanityService);
 
   @Input() title!: string;
@@ -49,15 +56,33 @@ export class PostCardComponent {
     }
   }
 
-  get bgUrl(): string {
-    if (!this.image) return '';
+  /** Anchos del srcset de la imagen de fondo (proporción 3:2). */
+  private static readonly _IMAGE_WIDTHS = [480, 800, 1200];
 
-    return (
-      this._sanityService
-        .imageBuilder(this.image)
-        .width(1200)
-        .height(800)
-        .url() ?? ''
-    );
+  /** URL base y srcset, calculados solo cuando cambia la imagen. */
+  bgUrl = '';
+  bgSrcset = '';
+
+  ngOnChanges(): void {
+    if (!this.image) {
+      this.bgUrl = '';
+      this.bgSrcset = '';
+      return;
+    }
+
+    const sources = PostCardComponent._IMAGE_WIDTHS.map((w) => {
+      const base =
+        this._sanityService
+          .imageBuilder(this.image)
+          .width(w)
+          .height(Math.round((w * 2) / 3))
+          .url() ?? '';
+      return { w, url: base && `${base}&fm=webp&q=70` };
+    });
+
+    this.bgUrl = sources[1].url;
+    this.bgSrcset = sources[1].url
+      ? sources.map((s) => `${s.url} ${s.w}w`).join(', ')
+      : '';
   }
 }

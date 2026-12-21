@@ -167,8 +167,8 @@ export class SanityService {
 
   //#region GET
 
-  async loadCategories(): Promise<void> {
-    this._loading.set(this._posts().length === 0);
+  async loadCategories(manageLoading = true): Promise<void> {
+    if (manageLoading) this._loading.set(this._posts().length === 0);
     this._error.set(null);
 
     try {
@@ -195,7 +195,7 @@ export class SanityService {
       this._error.set(`Error loading categories: ${error}`);
       console.error('Error loading categories:', error);
     } finally {
-      this._loading.set(false);
+      if (manageLoading) this._loading.set(false);
     }
   }
 
@@ -204,10 +204,10 @@ export class SanityService {
     const done = this._pendingTasks.add();
     // Con artículos ya en pantalla, se refrescan sin mostrar la carga
     const silent = this._posts().length > 0;
-    await this.loadCategories();
+    // Categorías y posts en paralelo; las categorías se resuelven antes de mapear
+    const categoriesLoaded = this.loadCategories(false);
 
     this._loading.set(!silent);
-    this._error.set(null);
 
     try {
       const query = `*[_type == "post" && defined(publishedAt)] | order(publishedAt desc){
@@ -225,7 +225,10 @@ export class SanityService {
         "usefulCount": coalesce(usefulCount, 0)
       }`;
 
-      const rawPosts = await this.fetch<RawPost[]>(query);
+      const [rawPosts] = await Promise.all([
+        this.fetch<RawPost[]>(query),
+        categoriesLoaded
+      ]);
 
       const posts = rawPosts.map((post) => ({
         id: post._id,
