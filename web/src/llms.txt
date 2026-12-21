@@ -16,4 +16,4 @@ Sitio: https://nomacoda.com/ (disponible en español e inglés). Autor: Diego Ca
 - [Casos de éxito](https://nomacoda.com/success-cases): proyectos realizados.
 - [Opiniones de clientes](https://nomacoda.com/reviews)
 - [Blog](https://nomacoda.com/blog): artículos sobre Angular, n8n y desarrollo web.
-- [Contacto](https://nomacoda.com/contact)
+- [Contacto](https://nomacoda.com/contact): formulario web o correo contact@nomacoda.com (español, inglés y gallego).
