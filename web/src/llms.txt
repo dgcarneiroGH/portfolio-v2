@@ -1,0 +1,19 @@
+# Nomacoda
+
+> Nomacoda es el estudio freelance de Diego Carneiro, desarrollador front-end: migraciones de webs a Angular con Sanity, automatizaciones n8n para músicos y autónomos, y tutorías uno a uno de DAW y DAM.
+
+Sitio: https://nomacoda.com/ (disponible en español e inglés). Autor: Diego Carneiro — LinkedIn: https://www.linkedin.com/in/nomacoda/ — GitHub: https://github.com/dgcarneiroGH
+
+## Servicios
+
+- [Migración a Angular con Sanity](https://nomacoda.com/angular): migrar una web a Angular y Sanity sin perder contenido ni posicionamiento SEO; incluye un asistente para estimar qué necesita el proyecto.
+- [Automatizaciones con n8n](https://nomacoda.com/n8n): flujos a medida para copias de seguridad, sincronizaciones y tareas repetitivas de autónomos y músicos.
+- [Tutorías de DAW y DAM](https://nomacoda.com/tutoring): clases particulares uno a uno para ciclos formativos de DAW y DAM — arquitectura, código y revisión final del proyecto.
+
+## Más información
+
+- [Sobre mí](https://nomacoda.com/about-me): trayectoria y forma de trabajar de Diego Carneiro.
+- [Casos de éxito](https://nomacoda.com/success-cases): proyectos realizados.
+- [Opiniones de clientes](https://nomacoda.com/reviews)
+- [Blog](https://nomacoda.com/blog): artículos sobre Angular, n8n y desarrollo web.
+- [Contacto](https://nomacoda.com/contact)

@@ -23,8 +23,9 @@ async function fetchPosts() {
 }
 
 const posts = await fetchPosts();
+const today = new Date().toISOString().slice(0, 10);
 const entries = [
-  ...STATIC_ROUTES.map((route) => `  <url><loc>${SITE}${route}</loc></url>`),
+  ...STATIC_ROUTES.map((route) => `  <url><loc>${SITE}${route}</loc><lastmod>${today}</lastmod></url>`),
   ...posts.map(
     ({ slug, publishedAt }) =>
       `  <url><loc>${SITE}/blog/${encodeURIComponent(slug)}</loc><lastmod>${publishedAt.slice(0, 10)}</lastmod></url>`

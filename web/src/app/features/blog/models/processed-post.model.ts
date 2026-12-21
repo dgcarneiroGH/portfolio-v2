@@ -5,6 +5,7 @@ export interface ProcessedPost {
   id: string;
   slug: string;
   publishedAt: Date;
+  updatedAt?: Date;
   title: string;
   excerpt: string;
   body: SafeHtml;

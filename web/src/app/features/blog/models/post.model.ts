@@ -9,6 +9,7 @@ export interface Post {
   id: string;
   slug: string;
   publishedAt: Date;
+  updatedAt?: Date;
   title: MultilangString;
   excerpt: MultilangString;
   body: MultilangBody;

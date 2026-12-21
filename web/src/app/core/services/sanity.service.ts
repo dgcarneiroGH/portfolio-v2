@@ -53,6 +53,7 @@ interface RawPost {
   bodyEN?: BodyContent;
   image?: SanityImage;
   publishedAt: string;
+  _updatedAt?: string;
   category?: string;
   usefulCount?: number;
 }
@@ -94,7 +95,11 @@ export class SanityService {
     // Mismo contenido que el HTML recibido, para hidratarlo sin parpadeo
     const transferred = this._transferState.get(POSTS_STATE, []);
     this._posts.set(
-      transferred.map((post) => ({ ...post, publishedAt: new Date(post.publishedAt) }))
+      transferred.map((post) => ({
+        ...post,
+        publishedAt: new Date(post.publishedAt),
+        updatedAt: post.updatedAt ? new Date(post.updatedAt) : undefined
+      }))
     );
 
     this._reviews.set(this._transferState.get(REVIEWS_STATE, []));
@@ -221,6 +226,7 @@ export class SanityService {
         "slug": slug.current, 
         image, 
         publishedAt,
+        _updatedAt,
         "category": category._ref,
         "usefulCount": coalesce(usefulCount, 0)
       }`;
@@ -234,6 +240,7 @@ export class SanityService {
         id: post._id,
         slug: post.slug,
         publishedAt: new Date(post.publishedAt),
+        updatedAt: post._updatedAt ? new Date(post._updatedAt) : undefined,
         title: {
           es: post.titleES || '',
           en: post.titleEN || ''

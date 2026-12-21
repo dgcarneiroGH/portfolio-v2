@@ -139,10 +139,13 @@ export class BlogComponent implements OnInit, OnDestroy {
           headline: post.title,
           description: post.excerpt,
           datePublished: post.publishedAt.toISOString(),
+          dateModified: (post.updatedAt ?? post.publishedAt).toISOString(),
           inLanguage: this.currentLang(),
           url: SITE_URL + path,
+          mainEntityOfPage: { '@type': 'WebPage', '@id': SITE_URL + path },
           ...(post.imageUrl && { image: post.imageUrl }),
-          author: { '@type': 'Person', name: 'Diego Carneiro' }
+          author: { '@id': `${SITE_URL}/#person` },
+          publisher: { '@id': `${SITE_URL}/#organization` }
         }
       });
     });
@@ -210,6 +213,7 @@ export class BlogComponent implements OnInit, OnDestroy {
       id: article.id,
       slug: article.slug,
       publishedAt: article.publishedAt,
+      updatedAt: article.updatedAt,
       title,
       excerpt,
       body: '',
